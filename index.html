@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PENGAJUAN DANA BER — Sistem Pengajuan Dana Operasional, Projek & Sparepart</title>
+  <title>PENGAJUAN DANA BER</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -13,12 +13,10 @@
             brand: {
               50: '#eef2ff',
               100: '#e0e7ff',
-              200: '#c7d2fe',
               500: '#6366f1',
               600: '#4f46e5',
               700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
+              800: '#3730a3'
             }
           }
         }
@@ -26,285 +24,220 @@
     };
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
     }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; }
-      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
+  <!-- Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <button type="button" onclick="navigateTo('portal')" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm group-hover:bg-brand-700 transition">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" id="btnBrandHome" class="flex items-center gap-3 text-left">
+        <span class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-sm">
           DB
-        </div>
-        <div>
-          <div class="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight leading-none">
-            PENGAJUAN DANA BER
-          </div>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1">
-            Operasional • Projek • Sparepart
-          </p>
-        </div>
+        </span>
+        <span>
+          <span class="block font-extrabold text-slate-900 text-sm sm:text-base leading-tight">PENGAJUAN DANA BER</span>
+          <span class="block text-xs text-slate-500">Operasional • Projek • Sparepart</span>
+        </span>
       </button>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
-          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span class="hidden sm:inline">Download CSV</span>
-          <span class="sm:hidden">CSV</span>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnHeaderCsv" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">
+          Unduh CSV
         </button>
-
-        <div id="roleBadgeContainer" class="flex items-center gap-2"></div>
+        <div id="ownerAuthArea"></div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-    <!-- VIEW 1: PORTAL UTAMA PENGAJUAN DANA BER -->
-    <section id="view-portal" class="space-y-6">
-      <div class="bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-800 rounded-2xl p-6 sm:p-10 text-white shadow-md relative overflow-hidden">
-        <div class="relative z-10 max-w-3xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white backdrop-blur-sm mb-4">
-            Portal Pengajuan Dana Kantor
-          </span>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            PENGAJUAN DANA BER
-          </h1>
-          <p class="mt-3 text-sm sm:text-base text-indigo-100 leading-relaxed max-w-2xl">
-            Kelola pengajuan Dana Operasional (kode otomatis mulai 1000, Kategori 1–7), Dana Projek, dan Pengajuan Sparepart secara rapi, terstruktur, serta siap diunduh kapan saja.
-          </p>
-          <div class="mt-6 flex flex-wrap items-center gap-3">
-            <button type="button" onclick="navigateTo('menu')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-brand-700 font-bold text-sm hover:bg-indigo-50 transition shadow-sm">
-              <span>Masuk ke Menu Pengajuan</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </button>
-            <button type="button" onclick="navigateTo('riwayat')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
-              <span>Lihat Daftar Pengajuan</span>
-            </button>
-            <button type="button" onclick="exportCSV()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 font-semibold text-sm border border-emerald-300/30 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span>Unduh Data (CSV / Excel)</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Ringkasan Anggaran -->
-      <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
-      <!-- 3 Kartu Pilihan Cepat -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div onclick="openForm('operasional')" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-brand-300 hover:shadow-md transition cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
-                </svg>
-              </span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">Kode Otomatis 1000+</span>
-            </div>
-            <h2 class="text-lg font-bold text-slate-900">Dana Operasional</h2>
-            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-              7 kategori pengajuan lapangan: Uang Jalan Reguler (JNE) + Projek + TKBM, selisih solar, ban, jasa ban, cuci, sparepart, dan lainnya.
-            </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-brand-600">
-            <span>Ajukan Dana Operasional</span>
-            <span>→</span>
-          </div>
-        </div>
-
-        <div onclick="openForm('projek')" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-indigo-300 hover:shadow-md transition cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                </svg>
-              </span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Akses Khusus</span>
-            </div>
-            <h2 class="text-lg font-bold text-slate-900">Dana Projek</h2>
-            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-              Pengajuan khusus projek dengan kode projek manual, nomor GA, pemohon, keterangan, serta rincian penerima & rekening.
-            </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-indigo-600">
-            <span>Ajukan Dana Projek</span>
-            <span>→</span>
-          </div>
-        </div>
-
-        <div onclick="openForm('sparepart')" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-amber-300 hover:shadow-md transition cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Akses Khusus</span>
-            </div>
-            <h2 class="text-lg font-bold text-slate-900">Pengajuan Sparepart</h2>
-            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-              Mendukung keperluan <strong>Stok</strong> (multi-item jenis & jumlah sparepart tanpa plat) maupun <strong>Kendaraan</strong> (plat nomor) serta data penerima.
-            </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-amber-600">
-            <span>Ajukan Sparepart</span>
-            <span>→</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabel Ringkas Terbaru di Portal -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="font-bold text-slate-900 text-base">Daftar Pengajuan Terbaru</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Klik baris pengajuan untuk melihat rincian lengkap atau mencetak dokumen</p>
-          </div>
-          <button type="button" onclick="navigateTo('riwayat')" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
-            Lihat Semua & Filter →
+    <!-- Halaman 1: Beranda Portal -->
+    <section id="page-portal" class="space-y-6">
+      <div class="bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-800 rounded-2xl p-6 sm:p-9 text-white shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/15 mb-3">
+          Portal Pengajuan Dana Kantor
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">PENGAJUAN DANA BER</h1>
+        <p class="mt-2.5 text-sm sm:text-base text-indigo-100 max-w-2xl">
+          Kelola pengajuan Dana Operasional (kode otomatis mulai 1000, Kategori 1 sampai 7), Dana Projek, dan Pengajuan Sparepart di HP maupun desktop.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" id="btnGoMenu" class="px-5 py-3 rounded-xl bg-white text-brand-700 font-bold text-sm hover:bg-indigo-50">
+            Masuk ke Menu Pengajuan →
+          </button>
+          <button type="button" id="btnGoRiwayat" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25">
+            Lihat Riwayat Pengajuan
+          </button>
+          <button type="button" id="btnPortalCsv" class="px-5 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 font-semibold text-sm border border-emerald-300/30">
+            Export CSV / Excel
           </button>
         </div>
-        <div id="portalTableWrapper" class="overflow-x-auto"></div>
+      </div>
+
+      <!-- Ringkasan Angka -->
+      <div id="kpiSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- 3 Jenis Pengajuan -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div id="cardOps" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-brand-400 hover:shadow-sm transition cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-bold text-lg text-slate-900">Dana Operasional</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">Kode 1000+</span>
+            </div>
+            <p class="text-sm text-slate-500">
+              7 kategori: Uang Jalan Reguler (JNE) + Projek + TKBM, selisih solar, ban, jasa ban, cuci, sparepart, dan lainnya.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 text-sm font-bold text-brand-600">
+            Ajukan Dana Operasional →
+          </div>
+        </div>
+
+        <div id="cardPrj" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-indigo-400 hover:shadow-sm transition cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-bold text-lg text-slate-900">Dana Projek</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Akses Khusus</span>
+            </div>
+            <p class="text-sm text-slate-500">
+              Kode projek manual, nomor GA, pemohon, keterangan, penerima, bank, nomor rekening, dan jumlah dana.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 text-sm font-bold text-indigo-600">
+            Ajukan Dana Projek →
+          </div>
+        </div>
+
+        <div id="cardSpr" class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-amber-400 hover:shadow-sm transition cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-bold text-lg text-slate-900">Pengajuan Sparepart</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Akses Khusus</span>
+            </div>
+            <p class="text-sm text-slate-500">
+              Mendukung mode Stok (multi-item jenis & jumlah tanpa plat) dan Kendaraan (plat nomor) serta data penerima.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 text-sm font-bold text-amber-600">
+            Ajukan Sparepart →
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Terbaru -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-slate-900 text-base">Pengajuan Terbaru</h2>
+            <p class="text-xs text-slate-500">Klik baris untuk melihat rincian lengkap atau mencetak</p>
+          </div>
+          <button type="button" id="btnPortalSeeAll" class="text-sm font-bold text-brand-600 hover:text-brand-700">
+            Lihat Semua →
+          </button>
+        </div>
+        <div id="portalRecentTable" class="overflow-x-auto"></div>
       </div>
     </section>
 
-    <!-- VIEW 2: MENU PENGAJUAN -->
-    <section id="view-menu" class="hidden space-y-6">
+    <!-- Halaman 2: Menu Pengajuan -->
+    <section id="page-menu" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button type="button" onclick="navigateTo('portal')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 inline-flex items-center gap-1 mb-1">
-            ← Kembali ke Beranda PENGAJUAN DANA BER
+          <button type="button" id="btnMenuBackPortal" class="text-xs font-semibold text-slate-500 hover:text-slate-800 mb-1">
+            ← Kembali ke Beranda
           </button>
           <h1 class="text-2xl font-extrabold text-slate-900">Menu Pengajuan Dana</h1>
-          <p class="text-sm text-slate-500">Pilih jenis pengajuan dana yang sesuai dengan kebutuhan Anda</p>
+          <p class="text-sm text-slate-500">Pilih jenis pengajuan yang ingin dibuat</p>
         </div>
-        <button type="button" onclick="navigateTo('riwayat')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700">
-          Riwayat Pengajuan
+        <button type="button" id="btnMenuToRiwayat" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700">
+          Buka Riwayat
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Menu 1: Operasional -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
           <div>
-            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 mb-4">
-              Kode Otomatis Mulai 1000
-            </div>
-            <h2 class="text-xl font-bold text-slate-900">Pengajuan Dana Operasional</h2>
-            <p class="text-sm text-slate-500 mt-2">
-              Terbuka untuk tim operasional. Pilih salah satu dari 7 kategori berikut saat mengisi formulir:
-            </p>
-            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
-              <li class="flex items-start gap-2"><span class="font-bold text-brand-600">1.</span><span>Uang Jalan Reguler (JNE) + Projek + TKBM</span></li>
-              <li class="flex items-start gap-2"><span class="font-bold text-brand-600">2.</span><span>Selisih Pengisian Solar</span></li>
-              <li class="flex items-start gap-2"><span class="font-bold text-brand-600">3.</span><span>Pergantian Ban / Dalam</span></li>
-              <li class="flex items-start gap-2"><span class="font-bold text-brand-600">4.</span><span>Jasa Pergantian Ban Dalam / Luar</span></li>
-              <li class="flex items-start gap-2"><span class="font-bold text-brand-600">5.</span><span>Pencucian Kendaraan</span></li>
-              <li class="flex items-start gap-2"><span class="font-bold text-brand-600">6.</span><span>Pembelian Sparepart</span></li>
-              <li class="flex items-start gap-2"><span class="font-bold text-brand-600">7.</span><span>Lainnya</span></li>
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-brand-50 text-brand-700 mb-3">Kode Otomatis 1000+</span>
+            <h2 class="text-xl font-bold text-slate-900">Dana Operasional</h2>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-700">
+              <li>1. Uang Jalan Reguler (JNE) + Projek + TKBM</li>
+              <li>2. Selisih Pengisian Solar</li>
+              <li>3. Pergantian Ban / Dalam</li>
+              <li>4. Jasa Pergantian Ban Dalam / Luar</li>
+              <li>5. Pencucian Kendaraan</li>
+              <li>6. Pembelian Sparepart</li>
+              <li>7. Lainnya</li>
             </ul>
           </div>
-          <button type="button" onclick="openForm('operasional')" class="mt-6 w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">
+          <button type="button" id="btnOpenOpsForm" class="mt-6 w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm">
             Buka Form Dana Operasional
           </button>
         </div>
 
-        <!-- Menu 2: Projek -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
           <div>
-            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 mb-4">
-              Akses Khusus Pengisi Projek
-            </div>
-            <h2 class="text-xl font-bold text-slate-900">Pengajuan Dana Projek</h2>
-            <p class="text-sm text-slate-500 mt-2">
-              Khusus pengisi yang memiliki kode akses projek. Memuat input lengkap:
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 mb-3">Akses Khusus Projek</span>
+            <h2 class="text-xl font-bold text-slate-900">Dana Projek</h2>
+            <p class="text-sm text-slate-500 mt-3">
+              Kode projek manual, nomor GA, nama pemohon, keterangan, penerima, bank, nomor rekening, dan jumlah dana.
             </p>
-            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><span>Kode Projek (diisi manual)</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><span>Nomor GA</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><span>Pemohon & Keterangan</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><span>Penerima, Bank, Nomor Rekening & Jumlah</span></li>
-            </ul>
           </div>
-          <button type="button" onclick="openForm('projek')" class="mt-6 w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+          <button type="button" id="btnOpenPrjForm" class="mt-6 w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
             Buka Form Dana Projek
           </button>
         </div>
 
-        <!-- Menu 3: Sparepart -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
           <div>
-            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 mb-4">
-              Akses Khusus Pengisi Sparepart
-            </div>
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 mb-3">Akses Khusus Sparepart</span>
             <h2 class="text-xl font-bold text-slate-900">Pengajuan Sparepart</h2>
-            <p class="text-sm text-slate-500 mt-2">
-              Khusus pengisi yang memiliki kode akses sparepart. Memuat input lengkap:
+            <p class="text-sm text-slate-500 mt-3">
+              Pemohon, nomor GA, deskripsi, mode Stok (banyak jenis & jumlah tanpa plat) atau Kendaraan (plat nomor), serta penerima & nominal.
             </p>
-            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Nama Pemohon, Nomor GA & Deskripsi</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Pilihan <strong>Stok</strong> (multi-item jenis & jumlah, tanpa plat)</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Pilihan <strong>Kendaraan</strong> (wajib plat kendaraan)</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Nama Penerima, Bank, No. Rekening & Nominal</span></li>
-            </ul>
           </div>
-          <button type="button" onclick="openForm('sparepart')" class="mt-6 w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition">
+          <button type="button" id="btnOpenSprForm" class="mt-6 w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">
             Buka Form Pengajuan Sparepart
           </button>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 3: FORMULIR PENGAJUAN -->
-    <section id="view-form" class="hidden max-w-4xl mx-auto space-y-6">
+    <!-- Halaman 3: Formulir -->
+    <section id="page-form" class="hidden max-w-4xl mx-auto space-y-6">
       <div>
-        <button type="button" onclick="navigateTo('menu')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 inline-flex items-center gap-1 mb-1">
+        <button type="button" id="btnFormBackMenu" class="text-xs font-semibold text-slate-500 hover:text-slate-800 mb-1">
           ← Kembali ke Menu Pengajuan
         </button>
-        <h1 id="formTitle" class="text-2xl font-extrabold text-slate-900">Formulir Pengajuan</h1>
-        <p id="formSubtitle" class="text-sm text-slate-500"></p>
+        <h1 id="formHeading" class="text-2xl font-extrabold text-slate-900">Formulir Pengajuan</h1>
+        <p id="formDesc" class="text-sm text-slate-500"></p>
       </div>
 
-      <form id="pengajuanForm" onsubmit="handleFormSubmit(event)" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-        <input type="hidden" id="editId" />
-        <input type="hidden" id="formType" />
+      <form id="mainForm" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <input type="hidden" id="editRecordId" />
+        <input type="hidden" id="activeFormType" />
 
-        <!-- A. FORM DANA OPERASIONAL -->
-        <div id="section-operasional" class="hidden space-y-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-brand-50/70 border border-brand-100">
+        <!-- Bagian Operasional -->
+        <div id="box-operasional" class="hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-brand-50 border border-brand-100">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1">Kode Operasional (Otomatis)</label>
-              <input type="text" id="opsCode" readonly class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-brand-200 font-bold text-brand-700 text-sm" />
+              <label class="block text-xs font-bold uppercase text-brand-800 mb-1">Kode Operasional Otomatis</label>
+              <input type="text" id="opsKodeInput" readonly class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-brand-200 font-bold text-brand-700 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1">Kategori Dana Operasional *</label>
-              <select id="opsCategory" onchange="toggleOpsCategoryFields()" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+              <label class="block text-xs font-bold uppercase text-brand-800 mb-1">Kategori Dana Operasional *</label>
+              <select id="opsKategoriSelect" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-medium">
                 <option value="1">1. Uang Jalan Reguler (JNE) + Projek + TKBM</option>
                 <option value="2">2. Selisih Pengisian Solar</option>
                 <option value="3">3. Pergantian Ban / Dalam</option>
@@ -316,1347 +249,1250 @@
             </div>
           </div>
 
-          <!-- Poin 1: Uang Jalan Reguler (JNE) + Projek + TKBM -->
-          <div id="opsPoin1Box" class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Rincian Poin 1: Uang Jalan Reguler (JNE) + Projek + TKBM</h3>
-                <p class="text-xs text-slate-500">Khusus Poin 1, isi nominal Uang Jalan Reguler (JNE), Uang Projek, dan Uang TKBM.</p>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-800">Perlakuan Khusus Poin 1</span>
+          <!-- Poin 1 -->
+          <div id="poin1Panel" class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Rincian Poin 1: Uang Jalan Reguler (JNE) + Projek + TKBM</h3>
+              <p class="text-xs text-slate-500">Isi masing-masing nominal di bawah ini; total otomatis terhitung.</p>
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Uang Jalan Reguler (JNE) (Rp) *</label>
-                <input type="number" min="0" step="100" id="poin1Jalan" oninput="calculatePoin1Total()" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="number" min="0" step="100" id="p1Jalan" placeholder="0" class="poin1-calc w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Uang Projek (Rp) *</label>
-                <input type="number" min="0" step="100" id="poin1Projek" oninput="calculatePoin1Total()" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="number" min="0" step="100" id="p1Projek" placeholder="0" class="poin1-calc w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Uang TKBM (Rp) *</label>
-                <input type="number" min="0" step="100" id="poin1Tkbm" oninput="calculatePoin1Total()" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="number" min="0" step="100" id="p1Tkbm" placeholder="0" class="poin1-calc w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
             </div>
-
             <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Total Nominal Poin 1</span>
-              <span id="poin1TotalDisplay" class="text-lg font-extrabold text-brand-700">Rp 0</span>
+              <span class="text-xs font-bold uppercase text-slate-600">Total Nominal Poin 1</span>
+              <span id="p1TotalText" class="text-lg font-extrabold text-brand-700">Rp 0</span>
             </div>
           </div>
 
           <!-- Poin 2 - 7 -->
-          <div id="opsPoin2to7Box" class="hidden space-y-5">
+          <div id="poin2to7Panel" class="hidden space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Korlap / Pengisi *</label>
-                <input type="text" id="opsKorlap" placeholder="Nama korlap" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Korlap *</label>
+                <input type="text" id="opsKorlapInput" placeholder="Nama korlap" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Plat Kendaraan *</label>
-                <input type="text" id="opsPlat" placeholder="Contoh: KT 8421 MN" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm uppercase" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Plat Kendaraan *</label>
+                <input type="text" id="opsPlatInput" placeholder="Contoh: KT 1234 AB" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm uppercase" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Supir *</label>
-                <input type="text" id="opsSupir" placeholder="Nama supir" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Supir *</label>
+                <input type="text" id="opsSupirInput" placeholder="Nama supir" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tujuan: Dari Mana *</label>
-                <input type="text" id="opsAsal" placeholder="Lokasi asal" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Dari Mana *</label>
+                <input type="text" id="opsAsalInput" placeholder="Lokasi asal" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tujuan: Ke Mana *</label>
-                <input type="text" id="opsTujuan" placeholder="Lokasi tujuan" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Ke Mana *</label>
+                <input type="text" id="opsTujuanInput" placeholder="Lokasi tujuan" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Posisi Terakhir di Mana *</label>
-                <input type="text" id="opsPosisi" placeholder="Lokasi posisi terakhir" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <input type="text" id="opsPosisiInput" placeholder="Posisi saat ini" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Penjual / Warung *</label>
-                <input type="text" id="opsNomorPenjual" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+                <input type="text" id="opsPenjualInput" placeholder="Nomor HP penjual / warung" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal Pengajuan (Rp) *</label>
-                <input type="number" min="0" step="100" id="opsNominal" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal (Rp) *</label>
+                <input type="number" min="0" step="100" id="opsNominalInput" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold" />
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi *</label>
-              <textarea id="opsDeskripsi" rows="2" placeholder="Tuliskan uraian kebutuhan operasional..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
+              <textarea id="opsDeskripsiInput" rows="2" placeholder="Uraian pengajuan..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
             </div>
 
-            <!-- 3 Bukti Foto Wajib Poin 2-7 -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
-                <label class="block text-xs font-bold text-slate-800">Foto SS GPS Aplikasi *</label>
-                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'opsSsGps')" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
-                <div id="preview-opsSsGps" class="mt-2"></div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                <label class="block text-xs font-bold text-slate-800">SS GPS Aplikasi *</label>
+                <input type="file" accept="image/*" id="fileOpsGps" class="block w-full text-xs text-slate-600" />
+                <div id="prevOpsGps"></div>
               </div>
-
-              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
                 <label class="block text-xs font-bold text-slate-800">Foto Nota *</label>
-                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'opsFotoNota')" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
-                <div id="preview-opsFotoNota" class="mt-2"></div>
+                <input type="file" accept="image/*" id="fileOpsNota" class="block w-full text-xs text-slate-600" />
+                <div id="prevOpsNota"></div>
               </div>
-
-              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
-                <label class="block text-xs font-bold text-slate-800">Foto Warung / Tempat Beli *</label>
-                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'opsFotoWarung')" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
-                <div id="preview-opsFotoWarung" class="mt-2"></div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                <label class="block text-xs font-bold text-slate-800">Foto Warung *</label>
+                <input type="file" accept="image/*" id="fileOpsWarung" class="block w-full text-xs text-slate-600" />
+                <div id="prevOpsWarung"></div>
               </div>
             </div>
           </div>
 
-          <!-- Informasi Penerima Dana Operasional -->
+          <!-- Penerima Operasional -->
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-            <h3 class="font-bold text-slate-900 text-sm">Data Penerima & Rekening (Dana Operasional)</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Penerima & Rekening</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penerima *</label>
-                <input type="text" id="opsPenerima" placeholder="Nama penerima dana" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Penerima *</label>
+                <input type="text" id="opsPenerimaInput" placeholder="Nama penerima" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Bank *</label>
-                <input type="text" id="opsBank" placeholder="Contoh: BCA / Mandiri / BRI" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="text" id="opsBankInput" placeholder="Contoh: BCA" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Rekening Penerima *</label>
-                <input type="text" id="opsRekening" placeholder="Nomor rekening" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="text" id="opsRekeningInput" placeholder="Nomor rekening" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
             </div>
           </div>
         </div>
 
-        <!-- B. FORM DANA PROJEK -->
-        <div id="section-projek" class="hidden space-y-5">
+        <!-- Bagian Projek -->
+        <div id="box-projek" class="hidden space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Kode Projek (Manual) *</label>
-              <input type="text" id="prjKode" placeholder="Contoh: PRJ-01" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold" />
+              <input type="text" id="prjKodeInput" placeholder="Contoh: PRJ-01" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor GA *</label>
-              <input type="text" id="prjNomorGa" placeholder="Nomor GA" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <input type="text" id="prjGaInput" placeholder="Nomor GA" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pemohon *</label>
-              <input type="text" id="prjPemohon" placeholder="Nama pemohon" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pemohon *</label>
+              <input type="text" id="prjPemohonInput" placeholder="Nama pemohon" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan *</label>
-            <textarea id="prjKeterangan" rows="3" placeholder="Tuliskan keterangan kebutuhan dana projek..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
+            <textarea id="prjKetInput" rows="3" placeholder="Keterangan dana projek..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
           </div>
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-            <h3 class="font-bold text-slate-900 text-sm">Data Penerima, Rekening & Jumlah Dana Projek</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Penerima, Rekening & Jumlah</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Penerima *</label>
-                <input type="text" id="prjPenerima" placeholder="Nama penerima" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="text" id="prjPenerimaInput" placeholder="Nama penerima" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Bank *</label>
-                <input type="text" id="prjBank" placeholder="Nama bank" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="text" id="prjBankInput" placeholder="Nama bank" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Rekening *</label>
-                <input type="text" id="prjRekening" placeholder="Nomor rekening" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="text" id="prjRekeningInput" placeholder="Nomor rekening" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah (Rp) *</label>
-                <input type="number" min="0" step="100" id="prjJumlah" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-semibold" />
+                <input type="number" min="0" step="100" id="prjJumlahInput" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-semibold" />
               </div>
             </div>
           </div>
         </div>
 
-        <!-- C. FORM PENGAJUAN SPAREPART -->
-        <div id="section-sparepart" class="hidden space-y-5">
+        <!-- Bagian Sparepart -->
+        <div id="box-sparepart" class="hidden space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pemohon *</label>
-              <input type="text" id="sprPemohon" placeholder="Nama pemohon" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pemohon *</label>
+              <input type="text" id="sprPemohonInput" placeholder="Nama pemohon" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor GA *</label>
-              <input type="text" id="sprNomorGa" placeholder="Nomor GA" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+              <input type="text" id="sprGaInput" placeholder="Nomor GA" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi *</label>
-            <textarea id="sprDeskripsi" rows="2" placeholder="Deskripsi pengajuan sparepart..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
+            <textarea id="sprDescInput" rows="2" placeholder="Deskripsi pengajuan sparepart..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
           </div>
 
-          <div class="p-5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-4">
+          <div class="p-5 rounded-xl bg-amber-50 border border-amber-200 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-amber-900">Peruntukan Sparepart *</label>
-                <p class="text-xs text-amber-800/80 mt-0.5">Pilih <strong>Stok</strong> (multi-item jenis & jumlah, tanpa plat) atau <strong>Kendaraan</strong> (wajib plat kendaraan).</p>
+                <label class="block text-xs font-bold uppercase text-amber-900">Keperluan Sparepart *</label>
+                <p class="text-xs text-amber-800">Stok (banyak jenis & jumlah tanpa plat) atau Kendaraan (plat nomor).</p>
               </div>
               <div class="inline-flex rounded-xl bg-white p-1 border border-amber-200">
-                <button type="button" id="btnModeStok" onclick="setSparepartMode('stok')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white transition">
+                <button type="button" id="btnModeStok" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white">
                   Stok
                 </button>
-                <button type="button" id="btnModeKendaraan" onclick="setSparepartMode('kendaraan')" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                <button type="button" id="btnModeKendaraan" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600">
                   Kendaraan
                 </button>
               </div>
-              <input type="hidden" id="sprMode" value="stok" />
+              <input type="hidden" id="sprModeValue" value="stok" />
             </div>
 
-            <!-- Mode STOK: multi-item jenis & jumlah sparepart -->
-            <div id="sprStokBox" class="space-y-3">
+            <div id="sprStokPanel" class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-800">Daftar Item Sparepart Stok</span>
-                <button type="button" onclick="addSparepartItemRow()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs font-bold text-slate-700">
-                  + Tambah Sparepart
+                <span class="text-xs font-bold text-slate-800">Daftar Sparepart Stok</span>
+                <button type="button" id="btnAddSprItem" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs font-bold text-slate-700">
+                  + Tambah Item
                 </button>
               </div>
-              <div id="sprItemsContainer" class="space-y-2.5"></div>
+              <div id="sprItemList" class="space-y-2"></div>
             </div>
 
-            <!-- Mode KENDARAAN: plat kendaraan + jenis sparepart -->
-            <div id="sprKendaraanBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="sprKendaraanPanel" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Plat Kendaraan *</label>
-                <input type="text" id="sprPlat" placeholder="Contoh: KT 9102 AB" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm uppercase" />
+                <input type="text" id="sprPlatInput" placeholder="Contoh: KT 5566 CD" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm uppercase" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Sparepart *</label>
-                <input type="text" id="sprJenisKendaraan" placeholder="Contoh: Kampas Rem / Filter Oli" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="text" id="sprJenisKendInput" placeholder="Jenis sparepart" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
             </div>
           </div>
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-            <h3 class="font-bold text-slate-900 text-sm">Data Penerima & Nominal Sparepart</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Penerima & Nominal</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penerima *</label>
-                <input type="text" id="sprPenerima" placeholder="Nama penerima" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Penerima *</label>
+                <input type="text" id="sprPenerimaInput" placeholder="Nama penerima" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Bank *</label>
-                <input type="text" id="sprBank" placeholder="Nama bank" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="text" id="sprBankInput" placeholder="Nama bank" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Rekening Penerima *</label>
-                <input type="text" id="sprRekening" placeholder="Nomor rekening" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
+                <input type="text" id="sprRekeningInput" placeholder="Nomor rekening" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal / Jumlah (Rp) *</label>
-                <input type="number" min="0" step="100" id="sprNominal" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-semibold" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal (Rp) *</label>
+                <input type="number" min="0" step="100" id="sprNominalInput" placeholder="0" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-semibold" />
               </div>
             </div>
           </div>
         </div>
 
-        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
-          <button type="button" onclick="navigateTo('menu')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <div class="pt-4 border-t border-slate-200 flex justify-end gap-3">
+          <button type="button" id="btnFormCancel" class="px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">
             Batal
           </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold">
             Simpan Pengajuan
           </button>
         </div>
       </form>
     </section>
 
-    <!-- VIEW 4: RIWAYAT & KELOLA PENGAJUAN -->
-    <section id="view-riwayat" class="space-y-6">
+    <!-- Halaman 4: Riwayat -->
+    <section id="page-riwayat" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button type="button" onclick="navigateTo('portal')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 inline-flex items-center gap-1 mb-1">
+          <button type="button" id="btnRiwayatBackPortal" class="text-xs font-semibold text-slate-500 hover:text-slate-800 mb-1">
             ← Kembali ke Beranda
           </button>
           <h1 class="text-2xl font-extrabold text-slate-900">Daftar & Riwayat Pengajuan</h1>
-          <p class="text-sm text-slate-500">Pantau status persetujuan, pembayaran, serta unduh data kapan saja</p>
+          <p class="text-sm text-slate-500">Filter data, cek status persetujuan & pembayaran, atau unduh CSV</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
-            Download Data (CSV)
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnRiwayatCsv" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">
+            Unduh CSV
           </button>
-          <button type="button" onclick="navigateTo('menu')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition">
+          <button type="button" id="btnRiwayatNew" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold">
             + Buat Pengajuan
           </button>
         </div>
       </div>
 
-      <!-- Filter Bar -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <input type="text" id="filterSearch" oninput="renderAll()" placeholder="Cari kode, pemohon, GA, penerima, plat..." class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-        <select id="filterJenis" onchange="renderAll()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm">
-          <option value="ALL">Semua Jenis Dana</option>
+        <input type="text" id="qSearch" placeholder="Cari kode, nama, GA, plat..." class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+        <select id="qJenis" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm">
+          <option value="ALL">Semua Jenis</option>
           <option value="operasional">Dana Operasional</option>
           <option value="projek">Dana Projek</option>
           <option value="sparepart">Pengajuan Sparepart</option>
         </select>
-        <select id="filterAcc" onchange="renderAll()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm">
+        <select id="qAcc" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm">
           <option value="ALL">Semua Status ACC</option>
-          <option value="APPROVED">Disetujui (ACC)</option>
-          <option value="PENDING">Belum Disetujui</option>
+          <option value="YES">Sudah ACC</option>
+          <option value="NO">Belum ACC</option>
         </select>
-        <select id="filterBayar" onchange="renderAll()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm">
-          <option value="ALL">Semua Status Pembayaran</option>
-          <option value="PAID">Sudah Dibayarkan</option>
-          <option value="UNPAID">Belum Dibayarkan</option>
+        <select id="qBayar" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm">
+          <option value="ALL">Semua Status Bayar</option>
+          <option value="YES">Sudah Dibayar</option>
+          <option value="NO">Belum Dibayar</option>
         </select>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div id="riwayatTableWrapper" class="overflow-x-auto"></div>
+        <div id="riwayatTableBox" class="overflow-x-auto"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- MODAL KODE AKSES -->
-  <div id="accessModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+  <!-- Modal PIN -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div>
-        <h3 id="accessModalTitle" class="text-lg font-extrabold text-slate-900">Verifikasi Akses</h3>
-        <p id="accessModalDesc" class="text-xs text-slate-500 mt-1">Masukkan kode akses Anda untuk melanjutkan.</p>
+        <h3 id="pinModalTitle" class="text-lg font-extrabold text-slate-900">Masukkan Kode Akses</h3>
+        <p id="pinModalDesc" class="text-xs text-slate-500 mt-1">Verifikasi akses sebelum melanjutkan.</p>
       </div>
-      <form onsubmit="submitAccessCode(event)" class="space-y-4">
-        <input type="password" id="accessCodeInput" required autocomplete="off" placeholder="Masukkan kode akses" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold tracking-wider focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
-        <p id="accessError" class="text-xs font-semibold text-rose-600 hidden">Kode akses tidak sesuai.</p>
-        <div class="flex items-center justify-end gap-2">
-          <button type="button" onclick="closeAccessModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+      <form id="pinForm" class="space-y-4">
+        <input type="password" id="pinInput" required autocomplete="off" placeholder="Kode akses" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+        <p id="pinError" class="text-xs font-bold text-rose-600 hidden">Kode akses salah.</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="btnPinCancel" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
             Batal
           </button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">
-            Lanjutkan
+            Masuk
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DETAIL & CETAK -->
+  <!-- Modal Detail -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-xl border border-slate-200 my-8 space-y-5 print-shadow-none">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-xl border border-slate-200 my-8 space-y-5">
       <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <span id="detailBadge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 mb-1"></span>
-          <h3 id="detailTitle" class="text-xl font-extrabold text-slate-900"></h3>
-          <p id="detailSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+          <span id="dBadge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 mb-1"></span>
+          <h3 id="dTitle" class="text-xl font-extrabold text-slate-900"></h3>
+          <p id="dMeta" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
-        <button type="button" onclick="closeDetailModal()" class="no-print text-slate-400 hover:text-slate-700 text-xl font-bold px-2">×</button>
+        <button type="button" id="btnCloseDetailTop" class="no-print text-slate-400 hover:text-slate-700 text-xl font-bold px-2">×</button>
       </div>
-
-      <div id="detailBody" class="space-y-4 text-sm"></div>
-
-      <div class="no-print pt-4 border-t border-slate-200 flex items-center justify-end gap-2">
-        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
-          Cetak / Simpan PDF
+      <div id="dBody" class="space-y-4 text-sm"></div>
+      <div class="no-print pt-4 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" id="btnPrintDetail" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+          Cetak / PDF
         </button>
-        <button type="button" onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">
+        <button type="button" id="btnCloseDetailBottom" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">
           Tutup
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL PREVIEW FOTO -->
-  <div id="photoModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 flex items-center justify-center p-4" onclick="closePhotoModal()">
-    <div class="max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-        <span id="photoModalTitle" class="text-sm font-bold text-slate-800">Pratinjau Foto</span>
-        <button type="button" onclick="closePhotoModal()" class="text-slate-500 hover:text-slate-900 font-bold text-lg px-2">×</button>
-      </div>
-      <div class="p-4 bg-slate-900 flex items-center justify-center">
-        <img id="photoModalImg" src="" alt="Preview" class="max-h-[75vh] w-auto object-contain rounded-lg" />
-      </div>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = 'pengajuan_dana_ber_v1';
-    const COUNTER_KEY = 'pengajuan_dana_ber_ops_counter_v1';
+    (function () {
+      const DATA_KEY = 'ber_dana_records_v2';
+      const OPS_SEQ_KEY = 'ber_dana_ops_seq_v2';
 
-    // Kode akses rahasia (tidak ditampilkan di layar manapun)
-    const SECRET_PROJEK = '1212';
-    const SECRET_SPAREPART = '0303';
-    const SECRET_OWNER = '1234';
+      // Kode rahasia (tidak ditampilkan di UI)
+      const PIN_OWNER = '1234';
+      const PIN_PROJEK = '1212';
+      const PIN_SPAREPART = '0303';
 
-    const OPS_CATEGORIES = {
-      '1': 'Uang Jalan Reguler (JNE) + Projek + TKBM',
-      '2': 'Selisih Pengisian Solar',
-      '3': 'Pergantian Ban / Dalam',
-      '4': 'Jasa Pergantian Ban Dalam / Luar',
-      '5': 'Pencucian Kendaraan',
-      '6': 'Pembelian Sparepart',
-      '7': 'Lainnya'
-    };
+      const KATEGORI_OPS = {
+        '1': 'Uang Jalan Reguler (JNE) + Projek + TKBM',
+        '2': 'Selisih Pengisian Solar',
+        '3': 'Pergantian Ban / Dalam',
+        '4': 'Jasa Pergantian Ban Dalam / Luar',
+        '5': 'Pencucian Kendaraan',
+        '6': 'Pembelian Sparepart',
+        '7': 'Lainnya'
+      };
 
-    let state = {
-      isOwner: false,
-      projekUnlocked: false,
-      sparepartUnlocked: false,
-      pendingAction: null,
-      uploadedImages: {
-        opsSsGps: '',
-        opsFotoNota: '',
-        opsFotoWarung: ''
-      },
-      records: []
-    };
+      const app = {
+        isOwner: false,
+        okProjek: false,
+        okSparepart: false,
+        pending: null,
+        photos: { gps: '', nota: '', warung: '' },
+        items: []
+      };
 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
-    }
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&')
+          .replace(/</g, '<')
+          .replace(/>/g, '>')
+          .replace(/"/g, '"');
+      }
 
-    function formatRupiah(num) {
-      const n = Number(num) || 0;
-      return 'Rp ' + n.toLocaleString('id-ID');
-    }
+      function rupiah(n) {
+        const num = Number(n) || 0;
+        return 'Rp ' + num.toLocaleString('id-ID');
+      }
 
-    function getNextOpsCode() {
-      let current = parseInt(localStorage.getItem(COUNTER_KEY) || '1000', 10);
-      if (isNaN(current) || current < 1000) current = 1000;
-      return String(current);
-    }
+      function nowStr() {
+        const d = new Date();
+        const p = x => String(x).padStart(2, '0');
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
 
-    function incrementOpsCodeCounter() {
-      let current = parseInt(localStorage.getItem(COUNTER_KEY) || '1000', 10);
-      if (isNaN(current) || current < 1000) current = 1000;
-      localStorage.setItem(COUNTER_KEY, String(current + 1));
-    }
+      function peekOpsCode() {
+        let seq = parseInt(localStorage.getItem(OPS_SEQ_KEY) || '1000', 10);
+        if (isNaN(seq) || seq < 1000) seq = 1000;
+        return String(seq);
+      }
 
-    function loadData() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
+      function bumpOpsCode() {
+        let seq = parseInt(localStorage.getItem(OPS_SEQ_KEY) || '1000', 10);
+        if (isNaN(seq) || seq < 1000) seq = 1000;
+        localStorage.setItem(OPS_SEQ_KEY, String(seq + 1));
+      }
+
+      function saveItems() {
+        localStorage.setItem(DATA_KEY, JSON.stringify(app.items));
+      }
+
+      function loadItems() {
         try {
-          state.records = JSON.parse(saved);
-        } catch (e) {
-          state.records = [];
+          const raw = localStorage.getItem(DATA_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) app.items = parsed;
+          }
+        } catch (err) {
+          app.items = [];
+        }
+
+        if (app.items.length === 0) {
+          app.items = [
+            {
+              id: 'init-1000',
+              type: 'operasional',
+              code: '1000',
+              createdAt: nowStr(),
+              opsCategory: '1',
+              p1Jalan: 750000,
+              p1Projek: 350000,
+              p1Tkbm: 200000,
+              penerima: 'Budi Santoso',
+              bank: 'BCA',
+              rekening: '7820112233',
+              amount: 1300000,
+              approved: true,
+              paid: true
+            },
+            {
+              id: 'init-prj-1',
+              type: 'projek',
+              code: 'PRJ-001',
+              nomorGa: 'GA-010',
+              pemohon: 'Rina Wijaya',
+              keterangan: 'Kebutuhan peralatan lapangan projek',
+              penerima: 'CV Sinar Jaya',
+              bank: 'Mandiri',
+              rekening: '1480099887766',
+              amount: 3500000,
+              createdAt: nowStr(),
+              approved: true,
+              paid: false
+            },
+            {
+              id: 'init-spr-1',
+              type: 'sparepart',
+              code: 'SPR-001',
+              pemohon: 'Hendra Saputra',
+              nomorGa: 'GA-011',
+              deskripsi: 'Pengadaan stok sparepart gudang',
+              sprMode: 'stok',
+              sprItems: [{ jenis: 'Filter Oli', jumlah: 5 }],
+              penerima: 'Toko Part Utama',
+              bank: 'BRI',
+              rekening: '004501112233445',
+              amount: 1250000,
+              createdAt: nowStr(),
+              approved: false,
+              paid: false
+            }
+          ];
+          localStorage.setItem(OPS_SEQ_KEY, '1001');
+          saveItems();
         }
       }
-      if (!Array.isArray(state.records) || state.records.length === 0) {
-        state.records = [
-          {
-            id: 'rec-1000',
-            type: 'operasional',
-            code: '1000',
-            createdAt: '2026-12-06 08:15',
-            opsCategory: '1',
-            poin1Jalan: 850000,
-            poin1Projek: 450000,
-            poin1Tkbm: 300000,
-            penerima: 'Budi Santoso',
-            bank: 'BCA',
-            rekening: '7820192831',
-            amount: 1600000,
-            approved: true,
-            paid: true
-          },
-          {
-            id: 'rec-prj-1',
-            type: 'projek',
-            code: 'PRJ-101',
-            nomorGa: 'GA-2026-088',
-            pemohon: 'Rina Wijaya',
-            keterangan: 'Pengadaan perlengkapan lapangan instalasi titik baru',
-            penerima: 'CV Mitra Teknik',
-            bank: 'Mandiri',
-            rekening: '1480011223344',
-            amount: 4250000,
-            createdAt: '2026-12-06 09:40',
-            approved: true,
-            paid: false
-          },
-          {
-            id: 'rec-spr-1',
-            type: 'sparepart',
-            code: 'SPR-001',
-            pemohon: 'Hendra Saputra',
-            nomorGa: 'GA-2026-091',
-            deskripsi: 'Penambahan stok suku cadang rutin gudang',
-            sprMode: 'stok',
-            sprItems: [
-              { jenis: 'Filter Solar', jumlah: 6 },
-              { jenis: 'Seal Roda', jumlah: 8 }
-            ],
-            penerima: 'Toko Suku Cadang Jaya',
-            bank: 'BRI',
-            rekening: '004501009988502',
-            amount: 1850000,
-            createdAt: '2026-12-06 10:25',
-            approved: false,
-            paid: false
+
+      function showPage(name) {
+        ['portal', 'menu', 'form', 'riwayat'].forEach(p => {
+          const el = document.getElementById('page-' + p);
+          if (el) el.classList.toggle('hidden', p !== name);
+        });
+        refreshUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function refreshOwnerHeader() {
+        const area = document.getElementById('ownerAuthArea');
+        if (!area) return;
+        if (app.isOwner) {
+          area.innerHTML =
+            '<span class="hidden md:inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Pengelola Aktif</span>' +
+            '<button type="button" id="btnLogoutOwner" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">Keluar</button>';
+          document.getElementById('btnLogoutOwner').addEventListener('click', function () {
+            app.isOwner = false;
+            refreshUI();
+          });
+        } else {
+          area.innerHTML =
+            '<button type="button" id="btnOpenOwnerPin" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white">Akses Pengelola</button>';
+          document.getElementById('btnOpenOwnerPin').addEventListener('click', function () {
+            openPin('owner', null);
+          });
+        }
+      }
+
+      function openPin(purpose, payload) {
+        app.pending = { purpose: purpose, payload: payload };
+        const title = document.getElementById('pinModalTitle');
+        const desc = document.getElementById('pinModalDesc');
+        const inp = document.getElementById('pinInput');
+        const err = document.getElementById('pinError');
+
+        err.classList.add('hidden');
+        inp.value = '';
+
+        if (purpose === 'owner') {
+          title.textContent = 'Akses Pengelola';
+          desc.textContent = 'Masukkan kode akses pengelola untuk ACC, status bayar, edit, atau hapus.';
+        } else if (purpose === 'projek') {
+          title.textContent = 'Akses Dana Projek';
+          desc.textContent = 'Masukkan kode akses khusus pengisi Dana Projek.';
+        } else {
+          title.textContent = 'Akses Pengajuan Sparepart';
+          desc.textContent = 'Masukkan kode akses khusus pengisi Pengajuan Sparepart.';
+        }
+
+        document.getElementById('pinModal').classList.remove('hidden');
+        setTimeout(function () { inp.focus(); }, 50);
+      }
+
+      function closePin() {
+        document.getElementById('pinModal').classList.add('hidden');
+        app.pending = null;
+      }
+
+      document.getElementById('btnPinCancel').addEventListener('click', closePin);
+
+      document.getElementById('pinForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!app.pending) return;
+        const val = document.getElementById('pinInput').value.trim();
+        const err = document.getElementById('pinError');
+        const purpose = app.pending.purpose;
+        const payload = app.pending.payload;
+
+        let ok = false;
+        if (purpose === 'owner' && val === PIN_OWNER) {
+          ok = true;
+          app.isOwner = true;
+        } else if (purpose === 'projek' && val === PIN_PROJEK) {
+          ok = true;
+          app.okProjek = true;
+        } else if (purpose === 'sparepart' && val === PIN_SPAREPART) {
+          ok = true;
+          app.okSparepart = true;
+        }
+
+        if (!ok) {
+          err.classList.remove('hidden');
+          return;
+        }
+
+        closePin();
+        refreshUI();
+
+        if (purpose === 'projek') {
+          openFormDirect('projek', payload);
+        } else if (purpose === 'sparepart') {
+          openFormDirect('sparepart', payload);
+        }
+      });
+
+      function requestForm(type, rec) {
+        if (type === 'projek' && !app.okProjek && !app.isOwner) {
+          openPin('projek', rec || null);
+          return;
+        }
+        if (type === 'sparepart' && !app.okSparepart && !app.isOwner) {
+          openPin('sparepart', rec || null);
+          return;
+        }
+        openFormDirect(type, rec || null);
+      }
+
+      function clearPhotoPreviews() {
+        app.photos = { gps: '', nota: '', warung: '' };
+        ['prevOpsGps', 'prevOpsNota', 'prevOpsWarung'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = '';
+        });
+      }
+
+      function showPhotoThumb(targetId, dataUrl) {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        if (!dataUrl) {
+          el.innerHTML = '';
+          return;
+        }
+        el.innerHTML = '<img src="' + dataUrl + '" alt="Bukti" class="h-24 w-full object-cover rounded-lg border border-slate-200 mt-1" />';
+      }
+
+      function bindPhotoInput(inputId, photoKey, previewId) {
+        document.getElementById(inputId).addEventListener('change', function (e) {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            app.photos[photoKey] = ev.target.result;
+            showPhotoThumb(previewId, ev.target.result);
+          };
+          reader.readAsDataURL(f);
+        });
+      }
+
+      bindPhotoInput('fileOpsGps', 'gps', 'prevOpsGps');
+      bindPhotoInput('fileOpsNota', 'nota', 'prevOpsNota');
+      bindPhotoInput('fileOpsWarung', 'warung', 'prevOpsWarung');
+
+      function updatePoin1Total() {
+        const j = Number(document.getElementById('p1Jalan').value) || 0;
+        const p = Number(document.getElementById('p1Projek').value) || 0;
+        const t = Number(document.getElementById('p1Tkbm').value) || 0;
+        document.getElementById('p1TotalText').textContent = rupiah(j + p + t);
+      }
+
+      document.querySelectorAll('.poin1-calc').forEach(inp => {
+        inp.addEventListener('input', updatePoin1Total);
+      });
+
+      function switchOpsKategori() {
+        const cat = document.getElementById('opsKategoriSelect').value;
+        const isOne = cat === '1';
+        document.getElementById('poin1Panel').classList.toggle('hidden', !isOne);
+        document.getElementById('poin2to7Panel').classList.toggle('hidden', isOne);
+        if (isOne) updatePoin1Total();
+      }
+
+      document.getElementById('opsKategoriSelect').addEventListener('change', switchOpsKategori);
+
+      function switchSprMode(mode) {
+        document.getElementById('sprModeValue').value = mode;
+        const isStok = mode === 'stok';
+        document.getElementById('sprStokPanel').classList.toggle('hidden', !isStok);
+        document.getElementById('sprKendaraanPanel').classList.toggle('hidden', isStok);
+
+        const bStok = document.getElementById('btnModeStok');
+        const bKend = document.getElementById('btnModeKendaraan');
+        if (isStok) {
+          bStok.className = 'px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white';
+          bKend.className = 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+        } else {
+          bKend.className = 'px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white';
+          bStok.className = 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+        }
+      }
+
+      document.getElementById('btnModeStok').addEventListener('click', function () { switchSprMode('stok'); });
+      document.getElementById('btnModeKendaraan').addEventListener('click', function () { switchSprMode('kendaraan'); });
+
+      function addSprRow(jenisVal, jumlahVal) {
+        const list = document.getElementById('sprItemList');
+        const row = document.createElement('div');
+        row.className = 'spr-row flex flex-col sm:flex-row gap-2';
+        row.innerHTML =
+          '<input type="text" value="' + esc(jenisVal || '') + '" placeholder="Jenis sparepart" class="spr-jenis flex-1 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-sm" />' +
+          '<input type="number" min="1" value="' + esc(jumlahVal || 1) + '" placeholder="Jumlah" class="spr-jumlah w-full sm:w-28 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-sm" />' +
+          '<button type="button" class="spr-del px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Hapus</button>';
+
+        row.querySelector('.spr-del').addEventListener('click', function () {
+          if (list.querySelectorAll('.spr-row').length > 1) {
+            row.remove();
+          } else {
+            alert('Minimal harus ada 1 baris sparepart untuk mode Stok.');
           }
-        ];
-        localStorage.setItem(COUNTER_KEY, '1001');
-        saveData();
-      }
-    }
+        });
 
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
-    }
-
-    function navigateTo(viewName) {
-      ['portal', 'menu', 'form', 'riwayat'].forEach(v => {
-        const el = document.getElementById('view-' + v);
-        if (el) el.classList.toggle('hidden', v !== viewName);
-      });
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderRoleBadge() {
-      const container = document.getElementById('roleBadgeContainer');
-      if (!container) return;
-      if (state.isOwner) {
-        container.innerHTML = `
-          <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            Mode Pengelola Aktif
-          </span>
-          <button type="button" onclick="logoutOwner()" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">
-            Keluar Pengelola
-          </button>
-        `;
-      } else {
-        container.innerHTML = `
-          <button type="button" onclick="openAccessModal('owner')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white transition">
-            Akses Pengelola
-          </button>
-        `;
-      }
-    }
-
-    function openAccessModal(purpose, payload = null) {
-      state.pendingAction = { purpose, payload };
-      const titleEl = document.getElementById('accessModalTitle');
-      const descEl = document.getElementById('accessModalDesc');
-      const inputEl = document.getElementById('accessCodeInput');
-      const errEl = document.getElementById('accessError');
-
-      errEl.classList.add('hidden');
-      inputEl.value = '';
-
-      if (purpose === 'owner') {
-        titleEl.textContent = 'Akses Pengelola';
-        descEl.textContent = 'Masukkan kode akses pengelola untuk menyetujui, menandai pembayaran, mengedit, atau menghapus data.';
-      } else if (purpose === 'projek') {
-        titleEl.textContent = 'Akses Pengajuan Dana Projek';
-        descEl.textContent = 'Masukkan kode akses khusus pengisi Dana Projek.';
-      } else if (purpose === 'sparepart') {
-        titleEl.textContent = 'Akses Pengajuan Sparepart';
-        descEl.textContent = 'Masukkan kode akses khusus pengisi Pengajuan Sparepart.';
+        list.appendChild(row);
       }
 
-      document.getElementById('accessModal').classList.remove('hidden');
-      setTimeout(() => inputEl.focus(), 50);
-    }
-
-    function closeAccessModal() {
-      document.getElementById('accessModal').classList.add('hidden');
-      state.pendingAction = null;
-    }
-
-    function submitAccessCode(e) {
-      e.preventDefault();
-      const code = document.getElementById('accessCodeInput').value.trim();
-      const errEl = document.getElementById('accessError');
-      const action = state.pendingAction;
-      if (!action) return;
-
-      let valid = false;
-      if (action.purpose === 'owner' && code === SECRET_OWNER) {
-        valid = true;
-        state.isOwner = true;
-      } else if (action.purpose === 'projek' && code === SECRET_PROJEK) {
-        valid = true;
-        state.projekUnlocked = true;
-      } else if (action.purpose === 'sparepart' && code === SECRET_SPAREPART) {
-        valid = true;
-        state.sparepartUnlocked = true;
-      }
-
-      if (!valid) {
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      closeAccessModal();
-      renderAll();
-
-      if (action.purpose === 'projek') {
-        showFormInternal('projek', action.payload);
-      } else if (action.purpose === 'sparepart') {
-        showFormInternal('sparepart', action.payload);
-      }
-    }
-
-    function logoutOwner() {
-      state.isOwner = false;
-      renderAll();
-    }
-
-    function openForm(type, recordToEdit = null) {
-      if (type === 'projek' && !state.projekUnlocked && !state.isOwner) {
-        openAccessModal('projek', recordToEdit);
-        return;
-      }
-      if (type === 'sparepart' && !state.sparepartUnlocked && !state.isOwner) {
-        openAccessModal('sparepart', recordToEdit);
-        return;
-      }
-      showFormInternal(type, recordToEdit);
-    }
-
-    function showFormInternal(type, rec = null) {
-      document.getElementById('pengajuanForm').reset();
-      state.uploadedImages = { opsSsGps: '', opsFotoNota: '', opsFotoWarung: '' };
-      ['opsSsGps', 'opsFotoNota', 'opsFotoWarung'].forEach(k => {
-        const el = document.getElementById('preview-' + k);
-        if (el) el.innerHTML = '';
+      document.getElementById('btnAddSprItem').addEventListener('click', function () {
+        addSprRow('', 1);
       });
 
-      document.getElementById('formType').value = type;
-      document.getElementById('editId').value = rec ? rec.id : '';
+      function openFormDirect(type, rec) {
+        document.getElementById('mainForm').reset();
+        clearPhotoPreviews();
+        document.getElementById('activeFormType').value = type;
+        document.getElementById('editRecordId').value = rec ? rec.id : '';
 
-      document.getElementById('section-operasional').classList.toggle('hidden', type !== 'operasional');
-      document.getElementById('section-projek').classList.toggle('hidden', type !== 'projek');
-      document.getElementById('section-sparepart').classList.toggle('hidden', type !== 'sparepart');
+        document.getElementById('box-operasional').classList.toggle('hidden', type !== 'operasional');
+        document.getElementById('box-projek').classList.toggle('hidden', type !== 'projek');
+        document.getElementById('box-sparepart').classList.toggle('hidden', type !== 'sparepart');
 
-      const titleEl = document.getElementById('formTitle');
-      const subEl = document.getElementById('formSubtitle');
+        if (type === 'operasional') {
+          document.getElementById('formHeading').textContent = rec ? ('Edit Operasional #' + rec.code) : 'Pengajuan Dana Operasional';
+          document.getElementById('formDesc').textContent = 'Kode operasional otomatis mulai dari 1000.';
+          document.getElementById('opsKodeInput').value = rec ? rec.code : peekOpsCode();
+          document.getElementById('opsKategoriSelect').value = rec ? rec.opsCategory : '1';
+          switchOpsKategori();
 
-      if (type === 'operasional') {
-        titleEl.textContent = rec ? `Edit Dana Operasional #${rec.code}` : 'Formulir Pengajuan Dana Operasional';
-        subEl.textContent = 'Kode operasional otomatis dimulai dari 1000. Pilih kategori 1 sampai 7.';
-        document.getElementById('opsCode').value = rec ? rec.code : getNextOpsCode();
-        document.getElementById('opsCategory').value = rec ? rec.opsCategory : '1';
-        toggleOpsCategoryFields();
+          if (rec) {
+            if (rec.opsCategory === '1') {
+              document.getElementById('p1Jalan').value = rec.p1Jalan || 0;
+              document.getElementById('p1Projek').value = rec.p1Projek || 0;
+              document.getElementById('p1Tkbm').value = rec.p1Tkbm || 0;
+              updatePoin1Total();
+            } else {
+              document.getElementById('opsKorlapInput').value = rec.opsKorlap || '';
+              document.getElementById('opsPlatInput').value = rec.opsPlat || '';
+              document.getElementById('opsSupirInput').value = rec.opsSupir || '';
+              document.getElementById('opsAsalInput').value = rec.opsAsal || '';
+              document.getElementById('opsTujuanInput').value = rec.opsTujuan || '';
+              document.getElementById('opsPosisiInput').value = rec.opsPosisi || '';
+              document.getElementById('opsPenjualInput').value = rec.opsPenjual || '';
+              document.getElementById('opsNominalInput').value = rec.amount || 0;
+              document.getElementById('opsDeskripsiInput').value = rec.opsDeskripsi || '';
+              app.photos.gps = rec.photoGps || '';
+              app.photos.nota = rec.photoNota || '';
+              app.photos.warung = rec.photoWarung || '';
+              showPhotoThumb('prevOpsGps', app.photos.gps);
+              showPhotoThumb('prevOpsNota', app.photos.nota);
+              showPhotoThumb('prevOpsWarung', app.photos.warung);
+            }
+            document.getElementById('opsPenerimaInput').value = rec.penerima || '';
+            document.getElementById('opsBankInput').value = rec.bank || '';
+            document.getElementById('opsRekeningInput').value = rec.rekening || '';
+          }
+        } else if (type === 'projek') {
+          document.getElementById('formHeading').textContent = rec ? ('Edit Projek ' + rec.code) : 'Pengajuan Dana Projek';
+          document.getElementById('formDesc').textContent = 'Isi kode projek manual, nomor GA, pemohon, keterangan, serta penerima & rekening.';
+          if (rec) {
+            document.getElementById('prjKodeInput').value = rec.code || '';
+            document.getElementById('prjGaInput').value = rec.nomorGa || '';
+            document.getElementById('prjPemohonInput').value = rec.pemohon || '';
+            document.getElementById('prjKetInput').value = rec.keterangan || '';
+            document.getElementById('prjPenerimaInput').value = rec.penerima || '';
+            document.getElementById('prjBankInput').value = rec.bank || '';
+            document.getElementById('prjRekeningInput').value = rec.rekening || '';
+            document.getElementById('prjJumlahInput').value = rec.amount || 0;
+          }
+        } else {
+          document.getElementById('formHeading').textContent = rec ? ('Edit Sparepart ' + rec.code) : 'Pengajuan Sparepart';
+          document.getElementById('formDesc').textContent = 'Pilih mode Stok atau Kendaraan lalu lengkapi data penerima & nominal.';
+          const itemList = document.getElementById('sprItemList');
+          itemList.innerHTML = '';
 
-        if (rec) {
+          if (rec) {
+            document.getElementById('sprPemohonInput').value = rec.pemohon || '';
+            document.getElementById('sprGaInput').value = rec.nomorGa || '';
+            document.getElementById('sprDescInput').value = rec.deskripsi || '';
+            switchSprMode(rec.sprMode || 'stok');
+            if ((rec.sprMode || 'stok') === 'stok') {
+              const arr = Array.isArray(rec.sprItems) && rec.sprItems.length ? rec.sprItems : [{ jenis: '', jumlah: 1 }];
+              arr.forEach(it => addSprRow(it.jenis, it.jumlah));
+            } else {
+              document.getElementById('sprPlatInput').value = rec.sprPlat || '';
+              document.getElementById('sprJenisKendInput').value = rec.sprJenisKend || '';
+              addSprRow('', 1);
+            }
+            document.getElementById('sprPenerimaInput').value = rec.penerima || '';
+            document.getElementById('sprBankInput').value = rec.bank || '';
+            document.getElementById('sprRekeningInput').value = rec.rekening || '';
+            document.getElementById('sprNominalInput').value = rec.amount || 0;
+          } else {
+            switchSprMode('stok');
+            addSprRow('', 1);
+          }
+        }
+
+        showPage('form');
+      }
+
+      document.getElementById('mainForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const type = document.getElementById('activeFormType').value;
+        const editId = document.getElementById('editRecordId').value;
+        const oldRec = editId ? app.items.find(x => x.id === editId) : null;
+
+        const rec = {
+          id: oldRec ? oldRec.id : ('id-' + Date.now() + '-' + Math.floor(Math.random() * 10000)),
+          type: type,
+          createdAt: oldRec ? oldRec.createdAt : nowStr(),
+          approved: oldRec ? Boolean(oldRec.approved) : false,
+          paid: oldRec ? Boolean(oldRec.paid) : false
+        };
+
+        if (type === 'operasional') {
+          const cat = document.getElementById('opsKategoriSelect').value;
+          const penerima = document.getElementById('opsPenerimaInput').value.trim();
+          const bank = document.getElementById('opsBankInput').value.trim();
+          const rekening = document.getElementById('opsRekeningInput').value.trim();
+
+          if (!penerima || !bank || !rekening) {
+            alert('Lengkapi Penerima, Bank, dan Nomor Rekening Penerima.');
+            return;
+          }
+
+          rec.code = oldRec ? oldRec.code : peekOpsCode();
+          rec.opsCategory = cat;
+          rec.penerima = penerima;
+          rec.bank = bank;
+          rec.rekening = rekening;
+
+          if (cat === '1') {
+            const j = Number(document.getElementById('p1Jalan').value) || 0;
+            const p = Number(document.getElementById('p1Projek').value) || 0;
+            const t = Number(document.getElementById('p1Tkbm').value) || 0;
+            if (j <= 0 && p <= 0 && t <= 0) {
+              alert('Isi nominal Uang Jalan Reguler (JNE), Uang Projek, atau Uang TKBM.');
+              return;
+            }
+            rec.p1Jalan = j;
+            rec.p1Projek = p;
+            rec.p1Tkbm = t;
+            rec.amount = j + p + t;
+          } else {
+            const korlap = document.getElementById('opsKorlapInput').value.trim();
+            const plat = document.getElementById('opsPlatInput').value.trim().toUpperCase();
+            const supir = document.getElementById('opsSupirInput').value.trim();
+            const asal = document.getElementById('opsAsalInput').value.trim();
+            const tujuan = document.getElementById('opsTujuanInput').value.trim();
+            const posisi = document.getElementById('opsPosisiInput').value.trim();
+            const penjual = document.getElementById('opsPenjualInput').value.trim();
+            const nominal = Number(document.getElementById('opsNominalInput').value) || 0;
+            const desk = document.getElementById('opsDeskripsiInput').value.trim();
+
+            if (!korlap || !plat || !supir || !asal || !tujuan || !posisi || !penjual || !desk || nominal <= 0) {
+              alert('Lengkapi seluruh data korlap, plat, supir, rute, posisi terakhir, nomor penjual, deskripsi, dan nominal.');
+              return;
+            }
+            if (!app.photos.gps || !app.photos.nota || !app.photos.warung) {
+              alert('Untuk kategori 2-7, SS GPS Aplikasi, Foto Nota, dan Foto Warung wajib diunggah.');
+              return;
+            }
+
+            rec.opsKorlap = korlap;
+            rec.opsPlat = plat;
+            rec.opsSupir = supir;
+            rec.opsAsal = asal;
+            rec.opsTujuan = tujuan;
+            rec.opsPosisi = posisi;
+            rec.opsPenjual = penjual;
+            rec.opsDeskripsi = desk;
+            rec.photoGps = app.photos.gps;
+            rec.photoNota = app.photos.nota;
+            rec.photoWarung = app.photos.warung;
+            rec.amount = nominal;
+          }
+
+          if (!oldRec) bumpOpsCode();
+        } else if (type === 'projek') {
+          const code = document.getElementById('prjKodeInput').value.trim();
+          const ga = document.getElementById('prjGaInput').value.trim();
+          const pemohon = document.getElementById('prjPemohonInput').value.trim();
+          const ket = document.getElementById('prjKetInput').value.trim();
+          const penerima = document.getElementById('prjPenerimaInput').value.trim();
+          const bank = document.getElementById('prjBankInput').value.trim();
+          const rekening = document.getElementById('prjRekeningInput').value.trim();
+          const jumlah = Number(document.getElementById('prjJumlahInput').value) || 0;
+
+          if (!code || !ga || !pemohon || !ket || !penerima || !bank || !rekening || jumlah <= 0) {
+            alert('Lengkapi seluruh field Dana Projek.');
+            return;
+          }
+
+          rec.code = code;
+          rec.nomorGa = ga;
+          rec.pemohon = pemohon;
+          rec.keterangan = ket;
+          rec.penerima = penerima;
+          rec.bank = bank;
+          rec.rekening = rekening;
+          rec.amount = jumlah;
+        } else {
+          const pemohon = document.getElementById('sprPemohonInput').value.trim();
+          const ga = document.getElementById('sprGaInput').value.trim();
+          const desc = document.getElementById('sprDescInput').value.trim();
+          const mode = document.getElementById('sprModeValue').value;
+          const penerima = document.getElementById('sprPenerimaInput').value.trim();
+          const bank = document.getElementById('sprBankInput').value.trim();
+          const rekening = document.getElementById('sprRekeningInput').value.trim();
+          const nominal = Number(document.getElementById('sprNominalInput').value) || 0;
+
+          if (!pemohon || !ga || !desc || !penerima || !bank || !rekening || nominal <= 0) {
+            alert('Lengkapi Pemohon, Nomor GA, Deskripsi, Penerima, Bank, Nomor Rekening, dan Nominal.');
+            return;
+          }
+
+          rec.code = oldRec ? oldRec.code : ('SPR-' + String(app.items.filter(x => x.type === 'sparepart').length + 1).padStart(3, '0'));
+          rec.pemohon = pemohon;
+          rec.nomorGa = ga;
+          rec.deskripsi = desc;
+          rec.sprMode = mode;
+          rec.penerima = penerima;
+          rec.bank = bank;
+          rec.rekening = rekening;
+          rec.amount = nominal;
+
+          if (mode === 'stok') {
+            const rows = Array.from(document.querySelectorAll('#sprItemList .spr-row'));
+            const parsedItems = rows.map(r => ({
+              jenis: r.querySelector('.spr-jenis').value.trim(),
+              jumlah: Number(r.querySelector('.spr-jumlah').value) || 0
+            })).filter(it => it.jenis && it.jumlah > 0);
+
+            if (parsedItems.length === 0) {
+              alert('Isi minimal satu jenis sparepart dan jumlah untuk mode Stok.');
+              return;
+            }
+            rec.sprItems = parsedItems;
+          } else {
+            const plat = document.getElementById('sprPlatInput').value.trim().toUpperCase();
+            const jenisKend = document.getElementById('sprJenisKendInput').value.trim();
+            if (!plat || !jenisKend) {
+              alert('Untuk mode Kendaraan, wajib isi Plat Kendaraan dan Jenis Sparepart.');
+              return;
+            }
+            rec.sprPlat = plat;
+            rec.sprJenisKend = jenisKend;
+          }
+        }
+
+        if (oldRec) {
+          app.items = app.items.map(x => x.id === oldRec.id ? rec : x);
+        } else {
+          app.items.unshift(rec);
+        }
+
+        saveItems();
+        showPage('riwayat');
+      });
+
+      function summaryLine(rec) {
+        if (rec.type === 'operasional') {
+          const catText = 'Kat. ' + esc(rec.opsCategory) + ': ' + esc(KATEGORI_OPS[rec.opsCategory] || '');
           if (rec.opsCategory === '1') {
-            document.getElementById('poin1Jalan').value = rec.poin1Jalan || 0;
-            document.getElementById('poin1Projek').value = rec.poin1Projek || 0;
-            document.getElementById('poin1Tkbm').value = rec.poin1Tkbm || 0;
-            calculatePoin1Total();
-          } else {
-            document.getElementById('opsKorlap').value = rec.opsKorlap || '';
-            document.getElementById('opsPlat').value = rec.opsPlat || '';
-            document.getElementById('opsSupir').value = rec.opsSupir || '';
-            document.getElementById('opsAsal').value = rec.opsAsal || '';
-            document.getElementById('opsTujuan').value = rec.opsTujuan || '';
-            document.getElementById('opsPosisi').value = rec.opsPosisi || '';
-            document.getElementById('opsNomorPenjual').value = rec.opsNomorPenjual || '';
-            document.getElementById('opsNominal').value = rec.amount || 0;
-            document.getElementById('opsDeskripsi').value = rec.opsDeskripsi || '';
-            state.uploadedImages.opsSsGps = rec.opsSsGps || '';
-            state.uploadedImages.opsFotoNota = rec.opsFotoNota || '';
-            state.uploadedImages.opsFotoWarung = rec.opsFotoWarung || '';
-            renderImagePreview('opsSsGps');
-            renderImagePreview('opsFotoNota');
-            renderImagePreview('opsFotoWarung');
+            return {
+              badge: 'Dana Operasional',
+              title: catText,
+              sub: 'Penerima: ' + esc(rec.penerima) + ' (' + esc(rec.bank) + ')'
+            };
           }
-          document.getElementById('opsPenerima').value = rec.penerima || '';
-          document.getElementById('opsBank').value = rec.bank || '';
-          document.getElementById('opsRekening').value = rec.rekening || '';
-        }
-      } else if (type === 'projek') {
-        titleEl.textContent = rec ? `Edit Dana Projek (${rec.code})` : 'Formulir Pengajuan Dana Projek';
-        subEl.textContent = 'Isi kode projek manual, nomor GA, pemohon, keterangan, serta penerima & rekening.';
-        if (rec) {
-          document.getElementById('prjKode').value = rec.code || '';
-          document.getElementById('prjNomorGa').value = rec.nomorGa || '';
-          document.getElementById('prjPemohon').value = rec.pemohon || '';
-          document.getElementById('prjKeterangan').value = rec.keterangan || '';
-          document.getElementById('prjPenerima').value = rec.penerima || '';
-          document.getElementById('prjBank').value = rec.bank || '';
-          document.getElementById('prjRekening').value = rec.rekening || '';
-          document.getElementById('prjJumlah').value = rec.amount || 0;
-        }
-      } else if (type === 'sparepart') {
-        titleEl.textContent = rec ? `Edit Pengajuan Sparepart (${rec.code})` : 'Formulir Pengajuan Sparepart';
-        subEl.textContent = 'Pilih mode Stok (multi-item jenis & jumlah sparepart) atau Kendaraan (plat nomor).';
-        const container = document.getElementById('sprItemsContainer');
-        container.innerHTML = '';
-
-        if (rec) {
-          document.getElementById('sprPemohon').value = rec.pemohon || '';
-          document.getElementById('sprNomorGa').value = rec.nomorGa || '';
-          document.getElementById('sprDeskripsi').value = rec.deskripsi || '';
-          setSparepartMode(rec.sprMode || 'stok');
-          if ((rec.sprMode || 'stok') === 'stok') {
-            const items = Array.isArray(rec.sprItems) && rec.sprItems.length ? rec.sprItems : [{ jenis: '', jumlah: 1 }];
-            items.forEach(it => addSparepartItemRow(it.jenis, it.jumlah));
-          } else {
-            document.getElementById('sprPlat').value = rec.sprPlat || '';
-            document.getElementById('sprJenisKendaraan').value = rec.sprJenisKendaraan || '';
-            addSparepartItemRow();
-          }
-          document.getElementById('sprPenerima').value = rec.penerima || '';
-          document.getElementById('sprBank').value = rec.bank || '';
-          document.getElementById('sprRekening').value = rec.rekening || '';
-          document.getElementById('sprNominal').value = rec.amount || 0;
-        } else {
-          setSparepartMode('stok');
-          addSparepartItemRow();
-        }
-      }
-
-      navigateTo('form');
-    }
-
-    function toggleOpsCategoryFields() {
-      const cat = document.getElementById('opsCategory').value;
-      const isPoin1 = cat === '1';
-      document.getElementById('opsPoin1Box').classList.toggle('hidden', !isPoin1);
-      document.getElementById('opsPoin2to7Box').classList.toggle('hidden', isPoin1);
-      if (isPoin1) calculatePoin1Total();
-    }
-
-    function calculatePoin1Total() {
-      const j = Number(document.getElementById('poin1Jalan').value) || 0;
-      const p = Number(document.getElementById('poin1Projek').value) || 0;
-      const t = Number(document.getElementById('poin1Tkbm').value) || 0;
-      document.getElementById('poin1TotalDisplay').textContent = formatRupiah(j + p + t);
-    }
-
-    function handleImageUpload(event, key) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        state.uploadedImages[key] = e.target.result;
-        renderImagePreview(key);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function renderImagePreview(key) {
-      const box = document.getElementById('preview-' + key);
-      if (!box) return;
-      const src = state.uploadedImages[key];
-      if (!src) {
-        box.innerHTML = '';
-        return;
-      }
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = key;
-      img.className = 'h-24 w-full object-cover rounded-lg border border-slate-200 cursor-pointer';
-      img.onclick = () => openPhotoModal(key, src);
-      box.innerHTML = '';
-      box.appendChild(img);
-    }
-
-    function setSparepartMode(mode) {
-      document.getElementById('sprMode').value = mode;
-      const isStok = mode === 'stok';
-      document.getElementById('sprStokBox').classList.toggle('hidden', !isStok);
-      document.getElementById('sprKendaraanBox').classList.toggle('hidden', isStok);
-
-      const btnStok = document.getElementById('btnModeStok');
-      const btnKend = document.getElementById('btnModeKendaraan');
-      if (isStok) {
-        btnStok.className = 'px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white transition';
-        btnKend.className = 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-      } else {
-        btnKend.className = 'px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white transition';
-        btnStok.className = 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-      }
-    }
-
-    function addSparepartItemRow(jenis = '', jumlah = 1) {
-      const container = document.getElementById('sprItemsContainer');
-      const row = document.createElement('div');
-      row.className = 'spr-item-row flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center';
-      row.innerHTML = `
-        <input type="text" value="${escapeHtml(jenis)}" placeholder="Jenis sparepart (contoh: Kampas Rem)" class="spr-jenis flex-1 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-sm" />
-        <input type="number" min="1" value="${escapeHtml(jumlah)}" placeholder="Jumlah" class="spr-jumlah w-full sm:w-28 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-sm" />
-        <button type="button" onclick="removeSparepartItemRow(this)" class="px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
-          Hapus
-        </button>
-      `;
-      container.appendChild(row);
-    }
-
-    function removeSparepartItemRow(btn) {
-      const container = document.getElementById('sprItemsContainer');
-      if (container.querySelectorAll('.spr-item-row').length > 1) {
-        btn.parentElement.remove();
-      } else {
-        alert('Minimal harus ada 1 baris item sparepart untuk mode Stok.');
-      }
-    }
-
-    function getNowFormatted() {
-      const d = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      const type = document.getElementById('formType').value;
-      const editId = document.getElementById('editId').value;
-      const existing = editId ? state.records.find(r => r.id === editId) : null;
-
-      let record = {
-        id: existing ? existing.id : ('rec-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
-        type,
-        createdAt: existing ? existing.createdAt : getNowFormatted(),
-        approved: existing ? Boolean(existing.approved) : false,
-        paid: existing ? Boolean(existing.paid) : false
-      };
-
-      if (type === 'operasional') {
-        const cat = document.getElementById('opsCategory').value;
-        const penerima = document.getElementById('opsPenerima').value.trim();
-        const bank = document.getElementById('opsBank').value.trim();
-        const rekening = document.getElementById('opsRekening').value.trim();
-
-        if (!penerima || !bank || !rekening) {
-          alert('Lengkapi Nama Penerima, Bank, dan Nomor Rekening Penerima.');
-          return;
-        }
-
-        record.code = existing ? existing.code : getNextOpsCode();
-        record.opsCategory = cat;
-        record.penerima = penerima;
-        record.bank = bank;
-        record.rekening = rekening;
-
-        if (cat === '1') {
-          const j = Number(document.getElementById('poin1Jalan').value) || 0;
-          const p = Number(document.getElementById('poin1Projek').value) || 0;
-          const t = Number(document.getElementById('poin1Tkbm').value) || 0;
-          if (j <= 0 && p <= 0 && t <= 0) {
-            alert('Mohon isi nominal Uang Jalan Reguler (JNE), Uang Projek, atau Uang TKBM.');
-            return;
-          }
-          record.poin1Jalan = j;
-          record.poin1Projek = p;
-          record.poin1Tkbm = t;
-          record.amount = j + p + t;
-        } else {
-          const korlap = document.getElementById('opsKorlap').value.trim();
-          const plat = document.getElementById('opsPlat').value.trim().toUpperCase();
-          const supir = document.getElementById('opsSupir').value.trim();
-          const asal = document.getElementById('opsAsal').value.trim();
-          const tujuan = document.getElementById('opsTujuan').value.trim();
-          const posisi = document.getElementById('opsPosisi').value.trim();
-          const nomorPenjual = document.getElementById('opsNomorPenjual').value.trim();
-          const deskripsi = document.getElementById('opsDeskripsi').value.trim();
-          const amount = Number(document.getElementById('opsNominal').value) || 0;
-
-          if (!korlap || !plat || !supir || !asal || !tujuan || !posisi || !nomorPenjual || !deskripsi || amount <= 0) {
-            alert('Lengkapi seluruh data korlap, plat, supir, rute, posisi terakhir, nomor penjual, deskripsi, dan nominal.');
-            return;
-          }
-          if (!state.uploadedImages.opsSsGps || !state.uploadedImages.opsFotoNota || !state.uploadedImages.opsFotoWarung) {
-            alert('Untuk kategori 2–7, Foto SS GPS Aplikasi, Foto Nota, dan Foto Warung wajib diunggah.');
-            return;
-          }
-
-          record.opsKorlap = korlap;
-          record.opsPlat = plat;
-          record.opsSupir = supir;
-          record.opsAsal = asal;
-          record.opsTujuan = tujuan;
-          record.opsPosisi = posisi;
-          record.opsNomorPenjual = nomorPenjual;
-          record.opsDeskripsi = deskripsi;
-          record.opsSsGps = state.uploadedImages.opsSsGps;
-          record.opsFotoNota = state.uploadedImages.opsFotoNota;
-          record.opsFotoWarung = state.uploadedImages.opsFotoWarung;
-          record.amount = amount;
-        }
-
-        if (!existing) {
-          incrementOpsCodeCounter();
-        }
-      } else if (type === 'projek') {
-        const code = document.getElementById('prjKode').value.trim();
-        const nomorGa = document.getElementById('prjNomorGa').value.trim();
-        const pemohon = document.getElementById('prjPemohon').value.trim();
-        const keterangan = document.getElementById('prjKeterangan').value.trim();
-        const penerima = document.getElementById('prjPenerima').value.trim();
-        const bank = document.getElementById('prjBank').value.trim();
-        const rekening = document.getElementById('prjRekening').value.trim();
-        const amount = Number(document.getElementById('prjJumlah').value) || 0;
-
-        if (!code || !nomorGa || !pemohon || !keterangan || !penerima || !bank || !rekening || amount <= 0) {
-          alert('Lengkapi seluruh field Dana Projek (Kode Projek, Nomor GA, Pemohon, Keterangan, Penerima, Bank, Rekening, dan Jumlah).');
-          return;
-        }
-
-        record.code = code;
-        record.nomorGa = nomorGa;
-        record.pemohon = pemohon;
-        record.keterangan = keterangan;
-        record.penerima = penerima;
-        record.bank = bank;
-        record.rekening = rekening;
-        record.amount = amount;
-      } else if (type === 'sparepart') {
-        const pemohon = document.getElementById('sprPemohon').value.trim();
-        const nomorGa = document.getElementById('sprNomorGa').value.trim();
-        const deskripsi = document.getElementById('sprDeskripsi').value.trim();
-        const sprMode = document.getElementById('sprMode').value;
-        const penerima = document.getElementById('sprPenerima').value.trim();
-        const bank = document.getElementById('sprBank').value.trim();
-        const rekening = document.getElementById('sprRekening').value.trim();
-        const amount = Number(document.getElementById('sprNominal').value) || 0;
-
-        if (!pemohon || !nomorGa || !deskripsi || !penerima || !bank || !rekening || amount <= 0) {
-          alert('Lengkapi Nama Pemohon, Nomor GA, Deskripsi, Penerima, Bank, Nomor Rekening, dan Nominal.');
-          return;
-        }
-
-        record.code = existing ? existing.code : ('SPR-' + String(state.records.filter(r => r.type === 'sparepart').length + 1).padStart(3, '0'));
-        record.pemohon = pemohon;
-        record.nomorGa = nomorGa;
-        record.deskripsi = deskripsi;
-        record.sprMode = sprMode;
-        record.penerima = penerima;
-        record.bank = bank;
-        record.rekening = rekening;
-        record.amount = amount;
-
-        if (sprMode === 'stok') {
-          const rows = Array.from(document.querySelectorAll('#sprItemsContainer .spr-item-row'));
-          const items = rows.map(r => ({
-            jenis: r.querySelector('.spr-jenis').value.trim(),
-            jumlah: Number(r.querySelector('.spr-jumlah').value) || 0
-          })).filter(it => it.jenis && it.jumlah > 0);
-
-          if (items.length === 0) {
-            alert('Isi minimal satu jenis sparepart dan jumlahnya untuk mode Stok.');
-            return;
-          }
-          record.sprItems = items;
-        } else {
-          const plat = document.getElementById('sprPlat').value.trim().toUpperCase();
-          const jenisKend = document.getElementById('sprJenisKendaraan').value.trim();
-          if (!plat || !jenisKend) {
-            alert('Untuk mode Kendaraan, wajib mengisi Plat Kendaraan dan Jenis Sparepart.');
-            return;
-          }
-          record.sprPlat = plat;
-          record.sprJenisKendaraan = jenisKend;
-        }
-      }
-
-      if (existing) {
-        state.records = state.records.map(r => r.id === existing.id ? record : r);
-      } else {
-        state.records.unshift(record);
-      }
-
-      saveData();
-      navigateTo('riwayat');
-    }
-
-    function toggleFlag(id, field) {
-      if (!state.isOwner) {
-        openAccessModal('owner');
-        return;
-      }
-      state.records = state.records.map(r => {
-        if (r.id === id) {
-          return { ...r, [field]: !r[field] };
-        }
-        return r;
-      });
-      saveData();
-      renderAll();
-    }
-
-    function editRecord(id) {
-      if (!state.isOwner) {
-        openAccessModal('owner');
-        return;
-      }
-      const rec = state.records.find(r => r.id === id);
-      if (!rec) return;
-      showFormInternal(rec.type, rec);
-    }
-
-    function deleteRecord(id) {
-      if (!state.isOwner) {
-        openAccessModal('owner');
-        return;
-      }
-      if (!confirm('Hapus data pengajuan ini?')) return;
-      state.records = state.records.filter(r => r.id !== id);
-      saveData();
-      renderAll();
-    }
-
-    function getSummaryInfo(rec) {
-      if (rec.type === 'operasional') {
-        const catLabel = `Kat. ${escapeHtml(rec.opsCategory)}: ${escapeHtml(OPS_CATEGORIES[rec.opsCategory] || '')}`;
-        if (rec.opsCategory === '1') {
           return {
-            jenisLabel: 'Dana Operasional',
-            subLabel: catLabel,
-            pihakLabel: `Penerima: ${escapeHtml(rec.penerima || '-')} (${escapeHtml(rec.bank || '-')})`
+            badge: 'Dana Operasional',
+            title: catText + ' • ' + esc(rec.opsPlat || '-'),
+            sub: 'Korlap: ' + esc(rec.opsKorlap || '-') + ' • Penerima: ' + esc(rec.penerima || '-')
           };
         }
-        return {
-          jenisLabel: 'Dana Operasional',
-          subLabel: `${catLabel} • ${escapeHtml(rec.opsPlat || '-')}`,
-          pihakLabel: `Korlap: ${escapeHtml(rec.opsKorlap || '-')} • Penerima: ${escapeHtml(rec.penerima || '-')}`
-        };
-      }
-      if (rec.type === 'projek') {
-        return {
-          jenisLabel: 'Dana Projek',
-          subLabel: `GA: ${escapeHtml(rec.nomorGa || '-')} • Pemohon: ${escapeHtml(rec.pemohon || '-')}`,
-          pihakLabel: `Penerima: ${escapeHtml(rec.penerima || '-')} (${escapeHtml(rec.bank || '-')})`
-        };
-      }
-      const detailSpr = rec.sprMode === 'stok'
-        ? `Stok (${escapeHtml((rec.sprItems || []).map(i => `${i.jenis} x${i.jumlah}`).join(', ') || '-')})`
-        : `Kendaraan: ${escapeHtml(rec.sprPlat || '-')} (${escapeHtml(rec.sprJenisKendaraan || '-')})`;
-      return {
-        jenisLabel: 'Pengajuan Sparepart',
-        subLabel: `GA: ${escapeHtml(rec.nomorGa || '-')} • ${detailSpr}`,
-        pihakLabel: `Pemohon: ${escapeHtml(rec.pemohon || '-')} • Penerima: ${escapeHtml(rec.penerima || '-')}`
-      };
-    }
-
-    function renderKPIs() {
-      const totalAll = state.records.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-      const totalApproved = state.records.filter(r => r.approved).reduce((s, r) => s + (Number(r.amount) || 0), 0);
-      const totalPaid = state.records.filter(r => r.paid).reduce((s, r) => s + (Number(r.amount) || 0), 0);
-      const countPending = state.records.filter(r => !r.approved).length;
-
-      document.getElementById('kpiGrid').innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Total Seluruh Pengajuan</p>
-          <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">${formatRupiah(totalAll)}</p>
-          <p class="text-xs text-slate-400 mt-1">${state.records.length} data tercatat</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Total Disetujui (ACC)</p>
-          <p class="text-xl sm:text-2xl font-extrabold text-brand-700 mt-1">${formatRupiah(totalApproved)}</p>
-          <p class="text-xs text-slate-400 mt-1">${state.records.filter(r => r.approved).length} pengajuan disetujui</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Total Sudah Dibayarkan</p>
-          <p class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">${formatRupiah(totalPaid)}</p>
-          <p class="text-xs text-slate-400 mt-1">${state.records.filter(r => r.paid).length} pengajuan terbayar</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500">Menunggu ACC</p>
-          <p class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-1">${countPending}</p>
-          <p class="text-xs text-slate-400 mt-1">Perlu centang persetujuan</p>
-        </div>
-      `;
-    }
-
-    function renderTable(wrapperId, records, showFullControls = true) {
-      const wrapper = document.getElementById(wrapperId);
-      if (!wrapper) return;
-      if (!records.length) {
-        wrapper.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">Belum ada data pengajuan yang sesuai.</div>`;
-        return;
-      }
-
-      const rowsHtml = records.map(rec => {
-        const info = getSummaryInfo(rec);
-        const badgeStyle = rec.type === 'operasional'
-          ? 'bg-brand-50 text-brand-700'
-          : rec.type === 'projek'
-            ? 'bg-indigo-50 text-indigo-700'
-            : 'bg-amber-50 text-amber-700';
-
-        const accControl = state.isOwner
-          ? `<label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-               <input type="checkbox" ${rec.approved ? 'checked' : ''} onchange="toggleFlag('${escapeHtml(rec.id)}', 'approved')" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500" />
-               <span class="text-xs font-bold ${rec.approved ? 'text-brand-700' : 'text-slate-500'}">${rec.approved ? 'ACC' : 'Belum'}</span>
-             </label>`
-          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${rec.approved ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-500'}">${rec.approved ? 'Disetujui' : 'Menunggu'}</span>`;
-
-        const paidControl = state.isOwner
-          ? `<label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-               <input type="checkbox" ${rec.paid ? 'checked' : ''} onchange="toggleFlag('${escapeHtml(rec.id)}', 'paid')" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
-               <span class="text-xs font-bold ${rec.paid ? 'text-emerald-700' : 'text-slate-500'}">${rec.paid ? 'Dibayar' : 'Belum'}</span>
-             </label>`
-          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${rec.paid ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${rec.paid ? 'Sudah Dibayar' : 'Belum Dibayar'}</span>`;
-
-        const adminActions = state.isOwner && showFullControls
-          ? `<button type="button" onclick="event.stopPropagation(); editRecord('${escapeHtml(rec.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Edit</button>
-             <button type="button" onclick="event.stopPropagation(); deleteRecord('${escapeHtml(rec.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700">Hapus</button>`
-          : '';
-
-        return `
-          <tr onclick="openDetailModal('${escapeHtml(rec.id)}')" class="hover:bg-slate-50/90 transition cursor-pointer border-b border-slate-100 last:border-0">
-            <td class="px-4 py-3.5 whitespace-nowrap">
-              <div class="font-extrabold text-sm text-slate-900">#${escapeHtml(rec.code)}</div>
-              <div class="text-[11px] text-slate-400">${escapeHtml(rec.createdAt || '')}</div>
-            </td>
-            <td class="px-4 py-3.5">
-              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeStyle} mb-1">${info.jenisLabel}</span>
-              <div class="text-xs font-semibold text-slate-800">${info.subLabel}</div>
-              <div class="text-[11px] text-slate-500">${info.pihakLabel}</div>
-            </td>
-            <td class="px-4 py-3.5 whitespace-nowrap font-extrabold text-sm text-slate-900">
-              ${formatRupiah(rec.amount)}
-            </td>
-            <td class="px-4 py-3.5 whitespace-nowrap" onclick="event.stopPropagation()">
-              ${accControl}
-            </td>
-            <td class="px-4 py-3.5 whitespace-nowrap" onclick="event.stopPropagation()">
-              ${paidControl}
-            </td>
-            <td class="px-4 py-3.5 whitespace-nowrap text-right" onclick="event.stopPropagation()">
-              <div class="inline-flex items-center gap-1.5">
-                <button type="button" onclick="openDetailModal('${escapeHtml(rec.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-50 hover:bg-brand-100 text-brand-700">Detail</button>
-                ${adminActions}
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      wrapper.innerHTML = `
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              <th class="px-4 py-3">Kode / Waktu</th>
-              <th class="px-4 py-3">Rincian Pengajuan</th>
-              <th class="px-4 py-3">Nominal</th>
-              <th class="px-4 py-3">Persetujuan</th>
-              <th class="px-4 py-3">Pembayaran</th>
-              <th class="px-4 py-3 text-right">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      `;
-    }
-
-    function getFilteredRecords() {
-      const q = (document.getElementById('filterSearch')?.value || '').toLowerCase().trim();
-      const jenis = document.getElementById('filterJenis')?.value || 'ALL';
-      const acc = document.getElementById('filterAcc')?.value || 'ALL';
-      const bayar = document.getElementById('filterBayar')?.value || 'ALL';
-
-      return state.records.filter(r => {
-        if (jenis !== 'ALL' && r.type !== jenis) return false;
-        if (acc === 'APPROVED' && !r.approved) return false;
-        if (acc === 'PENDING' && r.approved) return false;
-        if (bayar === 'PAID' && !r.paid) return false;
-        if (bayar === 'UNPAID' && r.paid) return false;
-
-        if (q) {
-          const hay = JSON.stringify(r).toLowerCase();
-          if (!hay.includes(q)) return false;
+        if (rec.type === 'projek') {
+          return {
+            badge: 'Dana Projek',
+            title: 'GA: ' + esc(rec.nomorGa) + ' • Pemohon: ' + esc(rec.pemohon),
+            sub: 'Penerima: ' + esc(rec.penerima) + ' (' + esc(rec.bank) + ')'
+          };
         }
-        return true;
-      });
-    }
+        const detailSpr = rec.sprMode === 'stok'
+          ? ('Stok (' + esc((rec.sprItems || []).map(i => i.jenis + ' x' + i.jumlah).join(', ')) + ')')
+          : ('Kendaraan: ' + esc(rec.sprPlat) + ' (' + esc(rec.sprJenisKend) + ')');
+        return {
+          badge: 'Pengajuan Sparepart',
+          title: 'GA: ' + esc(rec.nomorGa) + ' • ' + detailSpr,
+          sub: 'Pemohon: ' + esc(rec.pemohon) + ' • Penerima: ' + esc(rec.penerima)
+        };
+      }
 
-    function openDetailModal(id) {
-      const rec = state.records.find(r => r.id === id);
-      if (!rec) return;
+      function renderKpi() {
+        const total = app.items.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const accTotal = app.items.filter(x => x.approved).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const paidTotal = app.items.filter(x => x.paid).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const pendingCnt = app.items.filter(x => !x.approved).length;
 
-      const info = getSummaryInfo(rec);
-      document.getElementById('detailBadge').textContent = info.jenisLabel;
-      document.getElementById('detailTitle').textContent = `Kode: ${rec.code}`;
-      document.getElementById('detailSubtitle').textContent = `Dibuat: ${rec.createdAt || '-'} • Status ACC: ${rec.approved ? 'Disetujui' : 'Belum Disetujui'} • Pembayaran: ${rec.paid ? 'Sudah Dibayarkan' : 'Belum Dibayarkan'}`;
+        document.getElementById('kpiSection').innerHTML =
+          '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-semibold text-slate-500">Total Pengajuan</p><p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">' + rupiah(total) + '</p><p class="text-xs text-slate-400 mt-1">' + app.items.length + ' pengajuan</p></div>' +
+          '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-semibold text-slate-500">Total Disetujui (ACC)</p><p class="text-xl sm:text-2xl font-extrabold text-brand-700 mt-1">' + rupiah(accTotal) + '</p><p class="text-xs text-slate-400 mt-1">' + app.items.filter(x => x.approved).length + ' ACC</p></div>' +
+          '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-semibold text-slate-500">Total Dibayarkan</p><p class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">' + rupiah(paidTotal) + '</p><p class="text-xs text-slate-400 mt-1">' + app.items.filter(x => x.paid).length + ' terbayar</p></div>' +
+          '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-semibold text-slate-500">Menunggu ACC</p><p class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-1">' + pendingCnt + '</p><p class="text-xs text-slate-400 mt-1">Perlu persetujuan</p></div>';
+      }
 
-      let rows = [
-        ['Nominal / Jumlah', `<strong>${formatRupiah(rec.amount)}</strong>`],
-        ['Penerima', escapeHtml(rec.penerima || '-')],
-        ['Bank', escapeHtml(rec.bank || '-')],
-        ['Nomor Rekening', escapeHtml(rec.rekening || '-')]
-      ];
+      function renderDataTable(containerId, list, allowEditDelete) {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        if (!list.length) {
+          box.innerHTML = '<div class="p-8 text-center text-sm text-slate-500">Belum ada data pengajuan.</div>';
+          return;
+        }
 
-      let photosHtml = '';
+        const bodyRows = list.map(rec => {
+          const info = summaryLine(rec);
+          const badgeCls = rec.type === 'operasional'
+            ? 'bg-brand-50 text-brand-700'
+            : rec.type === 'projek'
+              ? 'bg-indigo-50 text-indigo-700'
+              : 'bg-amber-50 text-amber-700';
 
-      if (rec.type === 'operasional') {
-        rows.unshift(['Kategori', `Kategori ${escapeHtml(rec.opsCategory)} - ${escapeHtml(OPS_CATEGORIES[rec.opsCategory] || '')}`]);
-        if (rec.opsCategory === '1') {
-          rows.push(['Uang Jalan Reguler (JNE)', formatRupiah(rec.poin1Jalan)]);
-          rows.push(['Uang Projek', formatRupiah(rec.poin1Projek)]);
-          rows.push(['Uang TKBM', formatRupiah(rec.poin1Tkbm)]);
+          const accHtml = app.isOwner
+            ? '<label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="chk-flag w-4 h-4" data-id="' + esc(rec.id) + '" data-field="approved" ' + (rec.approved ? 'checked' : '') + ' /><span class="text-xs font-bold ' + (rec.approved ? 'text-brand-700' : 'text-slate-500') + '">' + (rec.approved ? 'ACC' : 'Belum') + '</span></label>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + (rec.approved ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-500') + '">' + (rec.approved ? 'Disetujui' : 'Menunggu') + '</span>';
+
+          const paidHtml = app.isOwner
+            ? '<label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="chk-flag w-4 h-4" data-id="' + esc(rec.id) + '" data-field="paid" ' + (rec.paid ? 'checked' : '') + ' /><span class="text-xs font-bold ' + (rec.paid ? 'text-emerald-700' : 'text-slate-500') + '">' + (rec.paid ? 'Dibayar' : 'Belum') + '</span></label>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + (rec.paid ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500') + '">' + (rec.paid ? 'Sudah Dibayar' : 'Belum Dibayar') + '</span>';
+
+          const adminBtns = (app.isOwner && allowEditDelete)
+            ? '<button type="button" class="btn-edit px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700" data-id="' + esc(rec.id) + '">Edit</button>' +
+              '<button type="button" class="btn-del px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700" data-id="' + esc(rec.id) + '">Hapus</button>'
+            : '';
+
+          return (
+            '<tr class="row-detail hover:bg-slate-50 cursor-pointer border-b border-slate-100 last:border-0" data-id="' + esc(rec.id) + '">' +
+              '<td class="px-4 py-3.5 whitespace-nowrap"><div class="font-extrabold text-sm text-slate-900">#' + esc(rec.code) + '</div><div class="text-[11px] text-slate-400">' + esc(rec.createdAt) + '</div></td>' +
+              '<td class="px-4 py-3.5"><span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ' + badgeCls + ' mb-1">' + info.badge + '</span><div class="text-xs font-semibold text-slate-800">' + info.title + '</div><div class="text-[11px] text-slate-500">' + info.sub + '</div></td>' +
+              '<td class="px-4 py-3.5 whitespace-nowrap font-extrabold text-sm text-slate-900">' + rupiah(rec.amount) + '</td>' +
+              '<td class="px-4 py-3.5 whitespace-nowrap stop-row">' + accHtml + '</td>' +
+              '<td class="px-4 py-3.5 whitespace-nowrap stop-row">' + paidHtml + '</td>' +
+              '<td class="px-4 py-3.5 whitespace-nowrap text-right stop-row"><div class="inline-flex items-center gap-1.5"><button type="button" class="btn-view px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-50 hover:bg-brand-100 text-brand-700" data-id="' + esc(rec.id) + '">Detail</button>' + adminBtns + '</div></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        box.innerHTML =
+          '<table class="w-full text-left border-collapse"><thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500"><th class="px-4 py-3">Kode / Waktu</th><th class="px-4 py-3">Rincian</th><th class="px-4 py-3">Nominal</th><th class="px-4 py-3">ACC</th><th class="px-4 py-3">Pembayaran</th><th class="px-4 py-3 text-right">Aksi</th></tr></thead><tbody>' + bodyRows + '</tbody></table>';
+
+        box.querySelectorAll('.stop-row').forEach(td => {
+          td.addEventListener('click', function (ev) { ev.stopPropagation(); });
+        });
+
+        box.querySelectorAll('.row-detail, .btn-view').forEach(el => {
+          el.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            showDetail(el.getAttribute('data-id'));
+          });
+        });
+
+        box.querySelectorAll('.chk-flag').forEach(chk => {
+          chk.addEventListener('change', function () {
+            if (!app.isOwner) {
+              openPin('owner', null);
+              refreshUI();
+              return;
+            }
+            const id = chk.getAttribute('data-id');
+            const field = chk.getAttribute('data-field');
+            app.items = app.items.map(x => x.id === id ? Object.assign({}, x, { [field]: chk.checked }) : x);
+            saveItems();
+            refreshUI();
+          });
+        });
+
+        box.querySelectorAll('.btn-edit').forEach(btn => {
+          btn.addEventListener('click', function () {
+            if (!app.isOwner) {
+              openPin('owner', null);
+              return;
+            }
+            const found = app.items.find(x => x.id === btn.getAttribute('data-id'));
+            if (found) openFormDirect(found.type, found);
+          });
+        });
+
+        box.querySelectorAll('.btn-del').forEach(btn => {
+          btn.addEventListener('click', function () {
+            if (!app.isOwner) {
+              openPin('owner', null);
+              return;
+            }
+            if (!confirm('Hapus pengajuan ini?')) return;
+            const id = btn.getAttribute('data-id');
+            app.items = app.items.filter(x => x.id !== id);
+            saveItems();
+            refreshUI();
+          });
+        });
+      }
+
+      function filteredList() {
+        const q = (document.getElementById('qSearch').value || '').toLowerCase().trim();
+        const jenis = document.getElementById('qJenis').value;
+        const acc = document.getElementById('qAcc').value;
+        const bayar = document.getElementById('qBayar').value;
+
+        return app.items.filter(r => {
+          if (jenis !== 'ALL' && r.type !== jenis) return false;
+          if (acc === 'YES' && !r.approved) return false;
+          if (acc === 'NO' && r.approved) return false;
+          if (bayar === 'YES' && !r.paid) return false;
+          if (bayar === 'NO' && r.paid) return false;
+          if (q && JSON.stringify(r).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+      }
+
+      function showDetail(id) {
+        const rec = app.items.find(x => x.id === id);
+        if (!rec) return;
+        const info = summaryLine(rec);
+
+        document.getElementById('dBadge').textContent = info.badge;
+        document.getElementById('dTitle').textContent = 'Kode: ' + rec.code;
+        document.getElementById('dMeta').textContent = 'Waktu: ' + (rec.createdAt || '-') + ' • ACC: ' + (rec.approved ? 'Ya' : 'Belum') + ' • Bayar: ' + (rec.paid ? 'Ya' : 'Belum');
+
+        const pairs = [
+          ['Nominal', '<strong>' + rupiah(rec.amount) + '</strong>'],
+          ['Penerima', esc(rec.penerima || '-')],
+          ['Bank', esc(rec.bank || '-')],
+          ['Nomor Rekening', esc(rec.rekening || '-')]
+        ];
+
+        let imgsHtml = '';
+
+        if (rec.type === 'operasional') {
+          pairs.unshift(['Kategori', 'Kategori ' + esc(rec.opsCategory) + ' - ' + esc(KATEGORI_OPS[rec.opsCategory] || '')]);
+          if (rec.opsCategory === '1') {
+            pairs.push(['Uang Jalan Reguler (JNE)', rupiah(rec.p1Jalan)]);
+            pairs.push(['Uang Projek', rupiah(rec.p1Projek)]);
+            pairs.push(['Uang TKBM', rupiah(rec.p1Tkbm)]);
+          } else {
+            pairs.push(['Korlap', esc(rec.opsKorlap || '-')]);
+            pairs.push(['Plat Kendaraan', esc(rec.opsPlat || '-')]);
+            pairs.push(['Supir', esc(rec.opsSupir || '-')]);
+            pairs.push(['Rute', esc(rec.opsAsal || '-') + ' -> ' + esc(rec.opsTujuan || '-')]);
+            pairs.push(['Posisi Terakhir', esc(rec.opsPosisi || '-')]);
+            pairs.push(['Nomor Penjual', esc(rec.opsPenjual || '-')]);
+            pairs.push(['Deskripsi', esc(rec.opsDeskripsi || '-')]);
+
+            const shots = [
+              ['SS GPS Aplikasi', rec.photoGps],
+              ['Foto Nota', rec.photoNota],
+              ['Foto Warung', rec.photoWarung]
+            ].filter(s => s[1]);
+
+            if (shots.length) {
+              imgsHtml = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">' +
+                shots.map(s => '<div class="border border-slate-200 rounded-xl p-2 bg-slate-50"><div class="text-[11px] font-semibold text-slate-600 mb-1">' + esc(s[0]) + '</div><img src="' + s[1] + '" alt="' + esc(s[0]) + '" class="h-28 w-full object-cover rounded-lg" /></div>').join('') +
+                '</div>';
+            }
+          }
+        } else if (rec.type === 'projek') {
+          pairs.unshift(['Nomor GA', esc(rec.nomorGa)], ['Pemohon', esc(rec.pemohon)], ['Keterangan', esc(rec.keterangan)]);
         } else {
-          rows.push(['Korlap', escapeHtml(rec.opsKorlap || '-')]);
-          rows.push(['Plat Kendaraan', escapeHtml(rec.opsPlat || '-')]);
-          rows.push(['Supir', escapeHtml(rec.opsSupir || '-')]);
-          rows.push(['Tujuan', `${escapeHtml(rec.opsAsal || '-')} → ${escapeHtml(rec.opsTujuan || '-')}`]);
-          rows.push(['Posisi Terakhir', escapeHtml(rec.opsPosisi || '-')]);
-          rows.push(['Nomor Penjual', escapeHtml(rec.opsNomorPenjual || '-')]);
-          rows.push(['Deskripsi', escapeHtml(rec.opsDeskripsi || '-')]);
-
-          const photoCards = [
-            { label: 'SS GPS Aplikasi', src: rec.opsSsGps },
-            { label: 'Foto Nota', src: rec.opsFotoNota },
-            { label: 'Foto Warung', src: rec.opsFotoWarung }
-          ].filter(p => p.src);
-
-          if (photoCards.length) {
-            photosHtml = `
-              <div class="pt-2">
-                <p class="text-xs font-bold text-slate-700 mb-2">Lampiran Foto Bukti</p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  ${photoCards.map(p => `
-                    <div class="border border-slate-200 rounded-xl p-2 bg-slate-50">
-                      <p class="text-[11px] font-semibold text-slate-600 mb-1.5">${escapeHtml(p.label)}</p>
-                      <img src="${p.src}" alt="${escapeHtml(p.label)}" onclick="openPhotoModal('${escapeHtml(p.label)}', this.src)" class="h-28 w-full object-cover rounded-lg cursor-pointer" />
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-            `;
+          pairs.unshift(['Pemohon', esc(rec.pemohon)], ['Nomor GA', esc(rec.nomorGa)], ['Deskripsi', esc(rec.deskripsi)], ['Keperluan', rec.sprMode === 'stok' ? 'Stok' : 'Kendaraan']);
+          if (rec.sprMode === 'stok') {
+            pairs.push(['Item Stok', esc((rec.sprItems || []).map(i => i.jenis + ' (' + i.jumlah + ')').join(', '))]);
+          } else {
+            pairs.push(['Plat Kendaraan', esc(rec.sprPlat || '-')], ['Jenis Sparepart', esc(rec.sprJenisKend || '-')]);
           }
         }
-      } else if (rec.type === 'projek') {
-        rows.splice(0, 0,
-          ['Nomor GA', escapeHtml(rec.nomorGa || '-')],
-          ['Pemohon', escapeHtml(rec.pemohon || '-')],
-          ['Keterangan', escapeHtml(rec.keterangan || '-')]
-        );
-      } else if (rec.type === 'sparepart') {
-        rows.splice(0, 0,
-          ['Pemohon', escapeHtml(rec.pemohon || '-')],
-          ['Nomor GA', escapeHtml(rec.nomorGa || '-')],
-          ['Deskripsi', escapeHtml(rec.deskripsi || '-')],
-          ['Peruntukan', rec.sprMode === 'stok' ? 'Stok' : 'Kendaraan']
-        );
-        if (rec.sprMode === 'stok') {
-          const itemStr = (rec.sprItems || []).map(i => `${i.jenis} (${i.jumlah})`).join(', ') || '-';
-          rows.push(['Daftar Sparepart Stok', escapeHtml(itemStr)]);
-        } else {
-          rows.push(['Plat Kendaraan', escapeHtml(rec.sprPlat || '-')]);
-          rows.push(['Jenis Sparepart', escapeHtml(rec.sprJenisKendaraan || '-')]);
-        }
+
+        document.getElementById('dBody').innerHTML =
+          '<div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">' +
+          pairs.map(p => '<div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-3 px-4 py-2.5 bg-white"><div class="text-xs font-semibold text-slate-500">' + p[0] + '</div><div class="sm:col-span-2 text-xs sm:text-sm text-slate-900">' + p[1] + '</div></div>').join('') +
+          '</div>' + imgsHtml;
+
+        document.getElementById('detailModal').classList.remove('hidden');
       }
 
-      const tableHtml = `
-        <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
-          ${rows.map(([k, v]) => `
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-3 px-4 py-2.5 bg-white">
-              <div class="text-xs font-semibold text-slate-500">${k}</div>
-              <div class="sm:col-span-2 text-xs sm:text-sm text-slate-900">${v}</div>
-            </div>
-          `).join('')}
-        </div>
-        ${photosHtml}
-      `;
-
-      document.getElementById('detailBody').innerHTML = tableHtml;
-      document.getElementById('detailModal').classList.remove('hidden');
-    }
-
-    function closeDetailModal() {
-      document.getElementById('detailModal').classList.add('hidden');
-    }
-
-    function openPhotoModal(title, src) {
-      document.getElementById('photoModalTitle').textContent = title;
-      document.getElementById('photoModalImg').src = src;
-      document.getElementById('photoModal').classList.remove('hidden');
-    }
-
-    function closePhotoModal() {
-      document.getElementById('photoModal').classList.add('hidden');
-    }
-
-    function exportCSV() {
-      const headers = [
-        'ID', 'Jenis Dana', 'Kode', 'Waktu Dibuat', 'Kategori Operasional',
-        'Uang Jalan Reguler (JNE)', 'Uang Projek', 'Uang TKBM',
-        'Korlap', 'Plat Kendaraan', 'Supir', 'Asal', 'Tujuan', 'Posisi Terakhir',
-        'Nomor Penjual', 'Deskripsi / Keterangan', 'Nomor GA', 'Pemohon',
-        'Mode Sparepart', 'Rincian Sparepart', 'Penerima', 'Bank', 'Nomor Rekening',
-        'Nominal', 'Disetujui (ACC)', 'Sudah Dibayarkan'
-      ];
-
-      const escapeCsv = val => {
-        const s = String(val ?? '');
-        return `"${s.replace(/"/g, '""')}"`;
-      };
-
-      const lines = [headers.map(escapeCsv).join(',')];
-
-      state.records.forEach(r => {
-        const sprDetail = r.type === 'sparepart'
-          ? (r.sprMode === 'stok'
-              ? (r.sprItems || []).map(i => `${i.jenis} x${i.jumlah}`).join('; ')
-              : `${r.sprPlat || ''} - ${r.sprJenisKendaraan || ''}`)
-          : '';
-
-        const row = [
-          r.id,
-          r.type,
-          r.code,
-          r.createdAt,
-          r.type === 'operasional' ? (OPS_CATEGORIES[r.opsCategory] || r.opsCategory) : '',
-          r.poin1Jalan ?? '',
-          r.poin1Projek ?? '',
-          r.poin1Tkbm ?? '',
-          r.opsKorlap ?? '',
-          r.opsPlat ?? r.sprPlat ?? '',
-          r.opsSupir ?? '',
-          r.opsAsal ?? '',
-          r.opsTujuan ?? '',
-          r.opsPosisi ?? '',
-          r.opsNomorPenjual ?? '',
-          r.opsDeskripsi ?? r.keterangan ?? r.deskripsi ?? '',
-          r.nomorGa ?? '',
-          r.pemohon ?? '',
-          r.sprMode ?? '',
-          sprDetail,
-          r.penerima ?? '',
-          r.bank ?? '',
-          r.rekening ?? '',
-          r.amount ?? 0,
-          r.approved ? 'Ya' : 'Tidak',
-          r.paid ? 'Ya' : 'Tidak'
-        ];
-        lines.push(row.map(escapeCsv).join(','));
+      document.getElementById('btnCloseDetailTop').addEventListener('click', function () {
+        document.getElementById('detailModal').classList.add('hidden');
+      });
+      document.getElementById('btnCloseDetailBottom').addEventListener('click', function () {
+        document.getElementById('detailModal').classList.add('hidden');
+      });
+      document.getElementById('btnPrintDetail').addEventListener('click', function () {
+        window.print();
       });
 
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const stamp = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `pengajuan-dana-ber-${stamp}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
+      function downloadCsvNow() {
+        const cols = [
+          'ID', 'Jenis', 'Kode', 'Waktu', 'Kategori Ops',
+          'Uang Jalan Reguler (JNE)', 'Uang Projek', 'Uang TKBM',
+          'Korlap', 'Plat', 'Supir', 'Dari Mana', 'Ke Mana', 'Posisi Terakhir',
+          'Nomor Penjual', 'Deskripsi/Keterangan', 'Nomor GA', 'Pemohon',
+          'Mode Sparepart', 'Rincian Sparepart', 'Penerima', 'Bank', 'Nomor Rekening',
+          'Nominal', 'ACC', 'Dibayar'
+        ];
 
-    function renderAll() {
-      renderRoleBadge();
-      renderKPIs();
-      renderTable('portalTableWrapper', state.records.slice(0, 5), false);
-      renderTable('riwayatTableWrapper', getFilteredRecords(), true);
-    }
+        const csvCell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const out = [cols.map(csvCell).join(',')];
 
-    loadData();
-    renderAll();
+        app.items.forEach(r => {
+          const sprTxt = r.type === 'sparepart'
+            ? (r.sprMode === 'stok'
+              ? (r.sprItems || []).map(i => i.jenis + ' x' + i.jumlah).join('; ')
+              : ((r.sprPlat || '') + ' - ' + (r.sprJenisKend || '')))
+            : '';
+
+          const row = [
+            r.id, r.type, r.code, r.createdAt,
+            r.type === 'operasional' ? (KATEGORI_OPS[r.opsCategory] || r.opsCategory) : '',
+            r.p1Jalan != null ? r.p1Jalan : '',
+            r.p1Projek != null ? r.p1Projek : '',
+            r.p1Tkbm != null ? r.p1Tkbm : '',
+            r.opsKorlap || '', r.opsPlat || r.sprPlat || '', r.opsSupir || '',
+            r.opsAsal || '', r.opsTujuan || '', r.opsPosisi || '', r.opsPenjual || '',
+            r.opsDeskripsi || r.keterangan || r.deskripsi || '',
+            r.nomorGa || '', r.pemohon || '', r.sprMode || '', sprTxt,
+            r.penerima || '', r.bank || '', r.rekening || '',
+            r.amount || 0, r.approved ? 'Ya' : 'Tidak', r.paid ? 'Ya' : 'Tidak'
+          ];
+          out.push(row.map(csvCell).join(','));
+        });
+
+        const blob = new Blob(['\uFEFF' + out.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'pengajuan-dana-ber-' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      document.getElementById('btnHeaderCsv').addEventListener('click', downloadCsvNow);
+      document.getElementById('btnPortalCsv').addEventListener('click', downloadCsvNow);
+      document.getElementById('btnRiwayatCsv').addEventListener('click', downloadCsvNow);
+
+      document.getElementById('btnBrandHome').addEventListener('click', function () { showPage('portal'); });
+      document.getElementById('btnGoMenu').addEventListener('click', function () { showPage('menu'); });
+      document.getElementById('btnGoRiwayat').addEventListener('click', function () { showPage('riwayat'); });
+      document.getElementById('btnPortalSeeAll').addEventListener('click', function () { showPage('riwayat'); });
+      document.getElementById('btnMenuBackPortal').addEventListener('click', function () { showPage('portal'); });
+      document.getElementById('btnMenuToRiwayat').addEventListener('click', function () { showPage('riwayat'); });
+      document.getElementById('btnFormBackMenu').addEventListener('click', function () { showPage('menu'); });
+      document.getElementById('btnFormCancel').addEventListener('click', function () { showPage('menu'); });
+      document.getElementById('btnRiwayatBackPortal').addEventListener('click', function () { showPage('portal'); });
+      document.getElementById('btnRiwayatNew').addEventListener('click', function () { showPage('menu'); });
+
+      document.getElementById('cardOps').addEventListener('click', function () { requestForm('operasional'); });
+      document.getElementById('cardPrj').addEventListener('click', function () { requestForm('projek'); });
+      document.getElementById('cardSpr').addEventListener('click', function () { requestForm('sparepart'); });
+      document.getElementById('btnOpenOpsForm').addEventListener('click', function () { requestForm('operasional'); });
+      document.getElementById('btnOpenPrjForm').addEventListener('click', function () { requestForm('projek'); });
+      document.getElementById('btnOpenSprForm').addEventListener('click', function () { requestForm('sparepart'); });
+
+      ['qSearch', 'qJenis', 'qAcc', 'qBayar'].forEach(id => {
+        document.getElementById(id).addEventListener('input', refreshUI);
+        document.getElementById(id).addEventListener('change', refreshUI);
+      });
+
+      function refreshUI() {
+        refreshOwnerHeader();
+        renderKpi();
+        renderDataTable('portalRecentTable', app.items.slice(0, 5), false);
+        renderDataTable('riwayatTableBox', filteredList(), true);
+      }
+
+      loadItems();
+      refreshUI();
+    })();
   </script>
 </body>
 </html>
